@@ -14,6 +14,7 @@
     "seed:firestore": "tsx scripts/seed-firestore.ts",
     "admin:grant": "tsx scripts/grant-admin.ts",
     "validate:content": "tsx scripts/validate-content.ts",
+    "test:unit": "tsx --test tests/enquiry-processing.test.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-cms-rules \"tsx --test tests/firestore-rules.test.ts\""
   },
   "dependencies": {

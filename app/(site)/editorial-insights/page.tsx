@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { getEditorialVideos } from "@/lib/content";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { VideoGallery } from "@/components/video/VideoGallery";
-import { breadcrumbLd, getSiteUrl, pageMetadata, videoListLd } from "@/lib/seo";
+import { getSiteUrl, pageMetadata, videoListLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const SUBTITLE = "Perspectives, conversations, and ideas shaping business, entrepreneurship, leadership, and growth.";
 
@@ -29,7 +30,7 @@ export default async function EditorialInsightsPage() {
   const [videos, siteUrl] = await Promise.all([getEditorialVideos(), getSiteUrl()]);
   return (
     <>
-      <JsonLd data={breadcrumbLd(siteUrl, [{ name: "Editorial Insights", path: "/editorial-insights" }])} />
+      <Breadcrumbs items={[{ name: "Editorial Insights", path: "/editorial-insights" }]} />
       <JsonLd data={videoListLd(siteUrl, "/editorial-insights", videos)} />
       <section className="section-y pb-0">
         <div className="container-site">

@@ -10,6 +10,7 @@ import { AwardsGallery } from "@/components/awards/AwardsGallery";
 import { ViewAllArrow } from "@/components/ui/ViewAllArrow";
 import { NewsGallery } from "./NewsGallery";
 import { EcosystemCollage } from "./EcosystemCollage";
+import { cta } from "@/lib/analytics";
 
 const ECOSYSTEM_PATH = "/ecosystem-enabler";
 /** Default introduction of the Ecosystem Enabler section (editable in Admin → Ecosystem section). */
@@ -101,11 +102,12 @@ function Paragraphs({ items, visible, className, more = "Read more" }: { items: 
 }
 
 /**
- * The /about page, in six compact sections: 1 About / My Story, 2 Awards & Recognition (gallery,
- * archive and news clippings), 3 Timeline, 4 Ecosystem Builder, 5 Expertise In, 6 My Leadership
- * Philosophy. Everything comes from the CMS (about/main → profile, the timeline collection,
- * ecosystem/main → about and the ecosystem events) or the built-in content; sections and fields
- * without content are omitted. Rendered by app/(site)/about/page.tsx and by the admin preview.
+ * The /about page: 1 Introduction (name, roles, opening paragraph, portrait), 2 Biography (the
+ * story beside the My Story photograph), 3 Timeline, 4–5 Impact (Ecosystem Enabler, Expertise In),
+ * 6 Awards & Recognition (gallery, archive, news clippings) and 7 the closing Leadership Philosophy.
+ * Everything comes from the CMS (about/main → profile, the timeline collection, ecosystem/main →
+ * about and the ecosystem events) or the built-in content; sections and fields without content are
+ * omitted. Rendered by app/(site)/about/page.tsx (below the breadcrumb) and by the admin preview.
  */
 export function ProfileView({
   profile,
@@ -119,7 +121,13 @@ export function ProfileView({
   ecosystem?: AboutEcosystem;
 }) {
   const [opening, ...story] = profile.detailedBio;
-  const portrait = uploaded(profile.intro?.image) ? profile.intro!.image : uploaded(profile.storyImage) ? profile.storyImage : undefined;
+  const portrait = uploaded(profile.intro?.image) ? profile.intro!.image : undefined;
+  const storyImage = uploaded(profile.storyImage) ? profile.storyImage : undefined;
+  // "Award-Winning Journalist · Media Entrepreneur · …" → a quiet line of roles under the name.
+  const roles = profile.tagline
+    .split(/[·|]/)
+    .map((r) => r.trim())
+    .filter(Boolean);
   const philosophyImage = uploaded(profile.philosophy.image) ? profile.philosophy.image : undefined;
   const gallery = (profile.achievements.gallery ?? []).filter((g) => g.published !== false && uploaded(g.image));
   const news = profile.news;
@@ -145,8 +153,9 @@ export function ProfileView({
 
   return (
     <>
-      {/* ── 1 · About / My Story: introduction and biography beside the portrait ── */}
-      <section id="biography" className="section-y">
+      {/* ── 1 · Introduction: name, roles and the opening paragraph beside the portrait ── */}
+      <section id="intro" className="section-y">
+        {/* Top-aligned: the heading sits right under the breadcrumb instead of being centred against the portrait. */}
         <div className="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className={cn(portrait ? "lg:col-span-7" : "lg:col-span-10")}>
             <p className="type-label flex items-center gap-4 text-rose">
@@ -155,9 +164,21 @@ export function ProfileView({
             </p>
             <h1 className="type-h1 mt-4 text-foreground">{page.title}</h1>
             <span aria-hidden className="mt-5 block h-0.5 w-16 bg-burgundy" />
-            {profile.tagline && <p className="type-lead mt-5 max-w-[42rem] text-foreground/85">{profile.tagline}</p>}
-            {page.biographyHeading && <h2 className="type-h3 mt-8 text-foreground">{page.biographyHeading}</h2>}
-            <Paragraphs items={[opening, ...story].filter(Boolean)} visible={STORY_VISIBLE} more="Read the full story" className="mt-4 max-w-[42rem]" />
+            {roles.length > 0 && (
+              <ul className="type-caps mt-6 flex max-w-[40rem] flex-wrap gap-x-3 gap-y-1.5 text-[0.75rem] leading-relaxed text-foreground/70">
+                {roles.map((role, i) => (
+                  <li key={role} className="flex items-center gap-3">
+                    {i > 0 && (
+                      <span aria-hidden className="text-rose">
+                        ·
+                      </span>
+                    )}
+                    {role}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {opening && <p className="type-lead mt-6 max-w-[38rem] text-foreground/85">{opening}</p>}
             {profile.intro?.quote && (
               <blockquote className="mt-7 max-w-[34rem] border-l-2 border-burgundy pl-6">
                 <p className="type-quote text-[clamp(1.125rem,1.5vw,1.375rem)] text-foreground">{profile.intro.quote}</p>
@@ -173,7 +194,7 @@ export function ProfileView({
                   alt={page.title}
                   priority
                   sizes="(min-width: 1024px) 26rem, 22rem"
-                  className="relative h-[26rem] w-auto lg:h-[34rem]"
+                  className="relative h-[24rem] w-auto lg:h-[30rem]"
                 />
               </figure>
             </Reveal>
@@ -181,59 +202,22 @@ export function ProfileView({
         </div>
       </section>
 
-      {/* ── 2 · Awards & Recognition: gallery (natural proportions), archive, news clippings ── */}
-      <section id="awards" className="pb-section">
-        <div className="container-site section-rule">
-          <Reveal className="relative">
-            <SectionHeading
-              className="pr-14"
-              label={page.recognitionLabel}
-              title={profile.achievements.heading}
-              intro={profile.achievements.tagline}
-            />
-            {/* Arrow-only link to the full gallery, at the top right of the heading on every screen size. */}
-            <ViewAllArrow href="/awards" label="View all awards" className="absolute right-0 top-0" />
-          </Reveal>
-          {gallery.length > 0 && <AwardsGallery items={gallery} compact />}
-
-          {/* Text archive: every achievement, with or without an image. */}
-          <div className="mt-6 grid gap-x-grid gap-y-8 md:grid-cols-2">
-            {profile.achievements.groups.map((group, g) => {
-              const offset = profile.achievements.groups.slice(0, g).reduce((sum, prev) => sum + prev.items.length, 0);
-              return (
-                <div key={g}>
-                  <h3 className="type-caps flex items-center gap-4 text-rose">
-                    {group.heading}
-                    <span aria-hidden className="block h-px flex-1 bg-rose/25" />
-                  </h3>
-                  <ul className="mt-4 space-y-4">
-                    {group.items.map((a, i) => (
-                      <li key={i} className="flex gap-4">
-                        <span className="type-figure text-lg leading-snug text-burgundy/70">{num(offset + i + 1)}</span>
-                        <div>
-                          <h4 className="type-h4 text-foreground">{a.title}</h4>
-                          {a.description && <p className="type-small mt-1 line-clamp-2 text-muted">{a.description}</p>}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+      {/* ── 2 · Biography: the story at a readable width beside the My Story photograph ── */}
+      {story.length > 0 && (
+        <section id="biography" className="pb-section">
+          <div className="container-site section-rule grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal className={storyImage ? "lg:col-span-7" : "lg:col-span-9"}>
+              <SectionHeading label={page.biographyLabel} title={page.biographyHeading || "My Story"} />
+              <Paragraphs items={story} visible={STORY_VISIBLE} more="Read the full story" className="max-w-[40rem]" />
+            </Reveal>
+            {storyImage && (
+              <Reveal delay={0.08} className="lg:sticky lg:top-28 lg:col-span-5">
+                <Photo media={storyImage} alt={storyImage.alt ?? page.title} sizes="(min-width: 1024px) 36vw, 100vw" className="h-auto max-h-[34rem] w-full" />
+              </Reveal>
+            )}
           </div>
-
-          {news && clippings.length > 0 && (
-            <div id="news" className="mt-12 border-t hairline pt-8">
-              <h3 className="type-h3 text-foreground">{news.heading}</h3>
-              {news.intro && <p className="type-small mt-2 max-w-[42rem] text-muted">{news.intro}</p>}
-              <div className="mt-6">
-                <NewsGallery items={clippings} />
-              </div>
-            </div>
-          )}
-
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── 3 · Timeline: one left-aligned line; images keep their own proportions (never cropped) ── */}
       {timeline.length > 0 && (
@@ -288,7 +272,7 @@ export function ProfileView({
         </section>
       )}
 
-      {/* ── 4 · Ecosystem Enabler: introduction and link beside real event photographs ── */}
+      {/* ── 4 · Impact — Ecosystem Enabler: introduction and link beside real event photographs ── */}
       {ecoPhotos.length > 0 && (
         <section id="ecosystem" className="pb-section">
           <div className="container-site section-rule grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -297,6 +281,7 @@ export function ProfileView({
               <Paragraphs items={ecoIntro} visible={2} className="max-w-[34rem]" />
               <Link
                 href={ECOSYSTEM_PATH}
+                {...cta("ecosystem_explore", "about")}
                 className="type-button group mt-7 inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
                 {eco?.ctaLabel || "Explore Ecosystem Engagements"}
@@ -310,16 +295,16 @@ export function ProfileView({
         </section>
       )}
 
-      {/* ── 5 · Expertise In: compact cards ── */}
+      {/* ── 5 · Impact — Expertise In: a calm list (no cards) ── */}
       {expertise.length > 0 && (
         <section id="expertise" className="pb-section">
           <div className="container-site section-rule">
             <Reveal>
               <SectionHeading label={profile.expertise.subtitle} title={profile.expertise.heading} intro={profile.expertise.intro[0]} />
             </Reveal>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-grid gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {expertise.map((x, i) => (
-                <li key={i} id={x.anchor} className="scroll-mt-28 border hairline bg-white/30 p-5">
+                <li key={i} id={x.anchor} className="scroll-mt-28 border-t hairline pt-5">
                   <h3 className="type-h4 text-foreground">{x.title}</h3>
                   {x.description && <p className="type-small mt-2 text-foreground/75">{x.description}</p>}
                   {(x.details?.length || x.strengths) && (
@@ -361,7 +346,61 @@ export function ProfileView({
         </section>
       )}
 
-      {/* ── 6 · My Leadership Philosophy: image beside a short statement and the text ── */}
+      {/* ── 6 · Awards & Recognition: gallery (natural proportions), archive, news clippings ── */}
+      <section id="awards" className="pb-section">
+        <div className="container-site section-rule">
+          <Reveal className="relative">
+            <SectionHeading
+              className="pr-14"
+              label={page.recognitionLabel}
+              title={profile.achievements.heading}
+              intro={profile.achievements.tagline}
+            />
+            {/* Arrow-only link to the full gallery, at the top right of the heading on every screen size. */}
+            <ViewAllArrow href="/awards" label="View all awards" analytics="awards_view_all" className="absolute right-0 top-0" />
+          </Reveal>
+          {gallery.length > 0 && <AwardsGallery items={gallery} compact />}
+
+          {/* Text archive: every achievement, with or without an image. */}
+          <div className="mt-6 grid gap-x-grid gap-y-8 md:grid-cols-2">
+            {profile.achievements.groups.map((group, g) => {
+              const offset = profile.achievements.groups.slice(0, g).reduce((sum, prev) => sum + prev.items.length, 0);
+              return (
+                <div key={g}>
+                  <h3 className="type-caps flex items-center gap-4 text-rose">
+                    {group.heading}
+                    <span aria-hidden className="block h-px flex-1 bg-rose/25" />
+                  </h3>
+                  <ul className="mt-4 space-y-4">
+                    {group.items.map((a, i) => (
+                      <li key={i} className="flex gap-4">
+                        <span className="type-figure text-lg leading-snug text-burgundy/70">{num(offset + i + 1)}</span>
+                        <div>
+                          <h4 className="type-h4 text-foreground">{a.title}</h4>
+                          {a.description && <p className="type-small mt-1 line-clamp-2 text-muted">{a.description}</p>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          {news && clippings.length > 0 && (
+            <div id="news" className="mt-12 border-t hairline pt-8">
+              <h3 className="type-h3 text-foreground">{news.heading}</h3>
+              {news.intro && <p className="type-small mt-2 max-w-[42rem] text-muted">{news.intro}</p>}
+              <div className="mt-6">
+                <NewsGallery items={clippings} />
+              </div>
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* ── 7 · Closing — My Leadership Philosophy: image beside a short statement and the text ── */}
       <section id="philosophy" className="pb-section">
         <div className="container-site section-rule grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {philosophyImage && (

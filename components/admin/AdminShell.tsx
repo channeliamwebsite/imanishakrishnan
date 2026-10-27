@@ -10,7 +10,13 @@ import { AdminButton, Notice, Spinner, TextInput } from "./ui";
 
 /** Sidebar navigation. Routes live in app/admin/*. */
 const NAV: { heading: string; links: { href: string; label: string }[] }[] = [
-  { heading: "Overview", links: [{ href: "/admin", label: "Dashboard" }] },
+  {
+    heading: "Overview",
+    links: [
+      { href: "/admin", label: "Dashboard" },
+      { href: "/admin/enquiries", label: "Enquiries" },
+    ],
+  },
   {
     heading: "Homepage",
     links: [

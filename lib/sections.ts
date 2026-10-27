@@ -19,5 +19,8 @@ export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS];
 
 export const sectionHref = (id: SectionId) => `/#${id}`;
 
+/** The Connect page (enquiries). */
+export const CONNECT_PATH = "/connect";
+
 /** Detail page of a Selected Work item. */
 export const workPath = (slug: string) => `/work/${slug}`;

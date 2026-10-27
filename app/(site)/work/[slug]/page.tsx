@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { getWorkDetail, getWorkDetailSlugs } from "@/lib/content";
 import { workPath } from "@/lib/sections";
 import { WorkDetailView } from "@/components/work/WorkDetailView";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 /** Never a real slug (slugs are lowercase letters, numbers and hyphens). */
 const PLACEHOLDER_SLUG = "_none";
@@ -35,7 +35,7 @@ export default async function WorkDetailPage({ params }: PageProps<"/work/[slug]
   if (!content) notFound();
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: content.item.title, path: workPath(content.item.slug!) }])} />
+      <Breadcrumbs items={[{ name: content.item.title, path: workPath(content.item.slug!) }]} />
       <WorkDetailView {...content} />
     </>
   );

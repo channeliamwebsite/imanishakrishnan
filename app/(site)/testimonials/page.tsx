@@ -4,8 +4,8 @@ import { isCloudinaryUrl } from "@/lib/cloudinary/url";
 import { siteSettings as fallbackSettings } from "@/lib/content/placeholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { TestimonialGallery } from "@/components/testimonials/TestimonialGallery";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 async function getCopy() {
   const { sections } = await getSiteSettings();
@@ -23,7 +23,7 @@ export default async function TestimonialsPage() {
   const images = (copy.images ?? []).filter((m) => isCloudinaryUrl(m.url));
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: copy.heading, path: "/testimonials" }])} />
+      <Breadcrumbs items={[{ name: copy.heading, path: "/testimonials" }]} />
       <section className="section-y pb-0">
         <div className="container-site">
           <Reveal>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { getPressArticles } from "@/lib/content";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { PressGallery } from "@/components/press/PressGallery";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const TITLE = "In the Media";
 const DESCRIPTION =
@@ -18,7 +18,7 @@ export default async function MediaPage() {
   const articles = await getPressArticles();
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: "Media Coverage & Press", path: "/media" }])} />
+      <Breadcrumbs items={[{ name: "Media Coverage & Press", path: "/media" }]} />
       <section className="section-y pb-0">
         <div className="container-site">
           <PageIntro label="Media & Press" title={TITLE} intro="Stories, features, and moments captured across the media." />

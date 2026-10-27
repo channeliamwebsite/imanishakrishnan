@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { getAbout } from "@/lib/content";
 import { profile as fallbackProfile } from "@/lib/content/profile";
-import { PROFILE_PATH } from "@/lib/content/placeholder";
 import { isCloudinaryUrl } from "@/lib/cloudinary/url";
 import { Reveal } from "@/components/ui/Reveal";
 import { AwardsShowcase } from "@/components/awards/AwardsShowcase";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const TITLE = "Awards & Recognition";
 const DESCRIPTION =
@@ -30,18 +27,12 @@ export default async function AwardsPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: TITLE, path: "/awards" }])} />
+      <Breadcrumbs items={[{ name: "About", path: "/about" }, { name: TITLE, path: "/awards" }]} />
       {/* ── Hero ── */}
-      <section className="pb-12 pt-[clamp(2.5rem,5vw,4.5rem)] lg:pb-16">
+      <section className="section-y pb-12 lg:pb-16">
         <div className="container-site">
           <Reveal>
-            <Link
-              href={`${PROFILE_PATH}#awards`}
-              className="type-button inline-flex min-h-11 items-center gap-2 text-burgundy transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="size-3.5" aria-hidden /> Back to Profile
-            </Link>
-            <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
               <div className="lg:col-span-7">
                 <p className="type-label flex items-center gap-4 text-rose">
                   Recognition

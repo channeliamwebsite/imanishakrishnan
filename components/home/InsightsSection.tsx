@@ -8,6 +8,7 @@ import { MediaImage } from "@/components/ui/Image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { cta } from "@/lib/analytics";
 
 const TRACK_ID = "insights-track";
 
@@ -84,7 +85,7 @@ export function InsightsSection({
                         <span>{post.category}</span>
                       </p>
                       <h3 className="type-h3 mt-1 text-foreground">
-                        <Link href={href} className="transition-colors hover:text-burgundy">
+                        <Link href={href} className="transition-colors hover:text-burgundy" {...cta("article_open", "insights")}>
                           {post.title}
                         </Link>
                       </h3>

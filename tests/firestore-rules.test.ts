@@ -11,7 +11,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
-import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where } from "firebase/firestore";
 
 let env: RulesTestEnvironment;
 
@@ -38,6 +38,7 @@ beforeEach(async () => {
     await setDoc(doc(db, "mediaLibrary/m1"), { url: "https://res.cloudinary.com/x/image/upload/a.jpg" });
     await setDoc(doc(db, "insights/live"), { title: "Live", slug: "live", published: true });
     await setDoc(doc(db, "insights/hidden"), { title: "Hidden", slug: "hidden", published: false });
+    await setDoc(doc(db, "enquiries/existing"), { name: "A", email: "a@example.com", category: "press", message: "Existing enquiry", status: "new" });
   });
 });
 
@@ -112,5 +113,54 @@ describe("administrators", () => {
     await assertFails(setDoc(doc(admin(), "admins/user-uid"), { email: "someone@example.com" }));
     await assertFails(deleteDoc(doc(admin(), "admins/admin-uid")));
     await assertFails(setDoc(doc(admin(), "secrets/x"), { a: 1 }));
+  });
+});
+
+/** A valid Connect enquiry, exactly as app/(site)/connect/actions.ts writes it. */
+const enquiry = (extra: Record<string, unknown> = {}) => ({
+  name: "Test Visitor",
+  email: "visitor@example.com",
+  organisation: "Acme",
+  profileUrl: "https://www.linkedin.com/in/someone",
+  category: "speaking",
+  message: "We would like to invite Nisha to speak.",
+  consent: true,
+  status: "new",
+  source: "connect",
+  notified: false,
+  createdAt: serverTimestamp(),
+  ...extra,
+});
+
+describe("enquiries (Connect page)", () => {
+  test("a visitor can submit one valid enquiry", async () => {
+    await assertSucceeds(addDoc(collection(visitor(), "enquiries"), enquiry()));
+  });
+  test("a visitor cannot read, list, update or delete enquiries", async () => {
+    await assertFails(getDoc(doc(visitor(), "enquiries/existing")));
+    await assertFails(getDocs(collection(visitor(), "enquiries")));
+    await assertFails(updateDoc(doc(visitor(), "enquiries/existing"), { status: "handled" }));
+    await assertFails(deleteDoc(doc(visitor(), "enquiries/existing")));
+  });
+  test("a signed-in non-admin cannot read enquiries", async () => {
+    await assertFails(getDocs(collection(user(), "enquiries")));
+  });
+  test("malformed enquiries are refused", async () => {
+    const add = (data: Record<string, unknown>) => addDoc(collection(visitor(), "enquiries"), data);
+    await assertFails(add(enquiry({ consent: false })));
+    await assertFails(add(enquiry({ category: "hacked" })));
+    await assertFails(add(enquiry({ email: "not-an-email" })));
+    await assertFails(add(enquiry({ message: "short" })));
+    await assertFails(add(enquiry({ message: "x".repeat(5001) })));
+    await assertFails(add(enquiry({ status: "handled" })));
+    await assertFails(add(enquiry({ profileUrl: "javascript:alert(1)" })));
+    await assertFails(add(enquiry({ notified: "yes" })));
+    await assertFails(add(enquiry({ createdAt: new Date(0) })));
+    await assertFails(add(enquiry({ isAdmin: true })));
+  });
+  test("administrators can read, mark handled and delete enquiries", async () => {
+    await assertSucceeds(getDocs(collection(admin(), "enquiries")));
+    await assertSucceeds(updateDoc(doc(admin(), "enquiries/existing"), { status: "handled" }));
+    await assertSucceeds(deleteDoc(doc(admin(), "enquiries/existing")));
   });
 });

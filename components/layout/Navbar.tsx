@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { Link as NavLink } from "@/types/content";
 import { cn } from "@/lib/cn";
+import { cta as ctaAttrs, nav, track } from "@/lib/analytics";
 
 type NavbarProps = {
   siteName: string;
@@ -25,12 +26,27 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock page scroll while the mobile menu is open.
+  // The menu panel only exists below 1280px: close it if the window grows past that, so the page
+  // is never left scroll-locked behind a hidden panel.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => desktop.matches && setOpen(false);
+    // Both: some environments resize without a media-query "change" event.
+    desktop.addEventListener("change", onChange);
+    window.addEventListener("resize", onChange);
     return () => {
-      document.body.style.overflow = "";
+      desktop.removeEventListener("change", onChange);
+      window.removeEventListener("resize", onChange);
     };
+  }, [open]);
+
+  // Lock page scroll while the mobile menu is open. The lock itself is CSS (globals.css,
+  // html[data-menu-open]) and applies only below 1280px — where the menu exists — so a desktop-width
+  // window is never left scroll-locked, even if a resize event is missed.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-menu-open", open);
+    return () => document.documentElement.removeAttribute("data-menu-open");
   }, [open]);
 
   return (
@@ -44,17 +60,20 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
         <nav className="container-site flex h-nav items-center justify-between gap-6" aria-label="Primary">
           <Link
             href="/"
+            {...nav("header")}
             className="shrink-0 font-display text-[1.375rem] font-medium uppercase leading-none tracking-[0.04em] text-foreground sm:text-[1.5rem] xl:text-[1.625rem]"
           >
             {siteName}
           </Link>
 
-          {/* 1024–1279: links only (tight); ≥1280: reference spacing + CONNECT button. */}
-          <ul className="hidden items-center gap-5 lg:flex xl:ml-8 xl:mr-auto xl:gap-10">
+          {/* ≥1280: the full menu and the CONNECT button together. Below that the menu button is used —
+              the inline links and the button do not both fit, and Connect must never be unreachable. */}
+          <ul className="hidden items-center xl:ml-8 xl:mr-auto xl:flex xl:gap-7 2xl:gap-10">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  {...nav("header")}
                   className="type-nav relative py-2 text-foreground/85 transition-colors hover:text-burgundy after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-burgundy after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
                 >
                   {link.label}
@@ -65,6 +84,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
 
           <Link
             href={cta.href}
+            {...ctaAttrs("connect", "header")}
             className="type-button group hidden h-12 shrink-0 items-center gap-3 bg-burgundy px-6 text-white transition-colors duration-300 hover:bg-foreground xl:inline-flex"
           >
             {cta.label}
@@ -73,8 +93,11 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
 
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="relative -mr-2 grid size-11 place-items-center lg:hidden"
+            onClick={() => {
+              track(open ? "mobile_menu_close" : "mobile_menu_open");
+              setOpen((v) => !v);
+            }}
+            className="relative -mr-2 grid size-11 place-items-center xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -104,7 +127,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-nav bottom-0 z-40 overflow-y-auto bg-background lg:hidden"
+            className="fixed inset-x-0 top-nav bottom-0 z-40 overflow-y-auto bg-background xl:hidden"
           >
             <ul className="container-site flex flex-col pt-4">
               {links.map((link, i) => (
@@ -117,6 +140,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
                 >
                   <Link
                     href={link.href}
+                    {...nav("mobile_menu")}
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-between py-4 font-ui text-[0.9375rem] font-medium uppercase leading-tight tracking-[0.1em] text-foreground"
                   >
@@ -129,6 +153,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
             <div className="container-site py-8">
               <Link
                 href={cta.href}
+                {...ctaAttrs("connect", "mobile_menu")}
                 onClick={() => setOpen(false)}
                 className="type-button flex h-14 items-center justify-center gap-3 bg-burgundy text-white"
               >

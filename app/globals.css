@@ -477,3 +477,10 @@
     scroll-behavior: auto;
   }
 }
+
+/* Mobile menu open (components/layout/Navbar.tsx): lock page scroll — only where the menu exists. */
+@media (max-width: 1279.98px) {
+  html[data-menu-open] body {
+    overflow: hidden;
+  }
+}

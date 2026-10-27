@@ -7,6 +7,7 @@ import { Play, X } from "lucide-react";
 import type { VideoItem } from "@/types/content";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format-date";
+import { track } from "@/lib/analytics";
 import { parseYouTubeId, youTubeEmbedUrl, youTubeThumbnail } from "@/lib/youtube";
 
 export { formatDate };
@@ -70,6 +71,16 @@ export function VideoModal({ source, onClose }: { source: PlayableSource; onClos
   }, [onClose]);
 
   useEffect(() => closeRef.current?.focus({ preventScroll: true }), []);
+
+  // One video_start per opening (GTM's YouTube trigger can add progress/complete — docs/analytics.md).
+  useEffect(() => {
+    track("video_start", {
+      content_type: "video",
+      video_provider: source.youtubeId ? "youtube" : "file",
+      video_id: source.youtubeId,
+      video_title: source.title.slice(0, 100),
+    });
+  }, [source.youtubeId, source.title]);
 
   // Mounted only after a click, so document is always available here.
   return createPortal(

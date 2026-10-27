@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { getInsightBySlug, getInsights } from "@/lib/content";
 import { sanitizeArticleHtml } from "@/lib/content/html";
 import { ArticleView } from "@/components/insights/ArticleView";
-import { articleLd, breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
+import { articleLd, getSiteUrl, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 /** Never a real slug (slugs are lowercase letters, numbers and hyphens). */
 const PLACEHOLDER_SLUG = "_none";
@@ -44,11 +45,11 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
   return (
     <>
       <JsonLd data={articleLd(siteUrl, article)} />
-      <JsonLd
-        data={breadcrumbLd(siteUrl, [
+      <Breadcrumbs
+        items={[
           { name: "Insights", path: "/insights" },
           { name: article.title, path: `/insights/${article.slug}` },
-        ])}
+        ]}
       />
       <ArticleView article={article} html={sanitizeArticleHtml(article.body)} />
     </>

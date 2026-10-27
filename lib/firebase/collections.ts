@@ -39,9 +39,11 @@ export const LIST_META_DOC_ID = "_meta";
  *   cmsDrafts/{section}  unpublished edits of one section (see lib/cms/sections.ts)
  *   insightDrafts/{id}   unpublished edits of one blog article
  *   mediaLibrary/{id}    record of every asset uploaded to Cloudinary through the admin
+ *   enquiries/{id}       Connect page enquiries — visitors may only create (validated); admins read
  */
 export const PRIVATE_COLLECTIONS = {
   admins: "admins",
+  enquiries: "enquiries",
   cmsDrafts: "cmsDrafts",
   insightDrafts: "insightDrafts",
   mediaLibrary: "mediaLibrary",

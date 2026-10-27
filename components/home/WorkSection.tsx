@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { MediaImage } from "@/components/ui/Image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cta } from "@/lib/analytics";
 
 const TRACK_ID = "work-track";
 
@@ -82,6 +83,7 @@ export function WorkSection({ items, copy }: { items: WorkItem[]; copy: SectionC
                       <p className="type-small text-muted">{item.description}</p>
                       <Link
                         href={cardHref(item)}
+                        {...cta("work_learn_more", "work")}
                         {...linkProps(cardHref(item))}
                         className="type-button inline-flex items-center gap-3 self-start pt-4 text-burgundy transition-colors hover:text-foreground"
                       >

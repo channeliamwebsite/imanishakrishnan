@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getInsights, getSiteSettings } from "@/lib/content";
 import { InsightsSection } from "@/components/home/InsightsSection";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { sections } = await getSiteSettings();
@@ -19,7 +19,7 @@ export default async function InsightsPage() {
   // The section's "view all" link would point at this page — omit it here.
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: sections.insights.heading, path: "/insights" }])} />
+      <Breadcrumbs items={[{ name: sections.insights.heading, path: "/insights" }]} />
       <InsightsSection items={articles} copy={{ ...sections.insights, cta: undefined }} headingAs="h1" />
     </>
   );

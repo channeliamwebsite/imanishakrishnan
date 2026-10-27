@@ -3,6 +3,7 @@ import { AvatarButton } from "./AvatarButton";
 import { Button } from "@/components/ui/Button";
 import { MediaImage } from "@/components/ui/Image";
 import { withCloudinaryTransformation } from "@/lib/cloudinary/url";
+import { cta } from "@/lib/analytics";
 
 /**
  * The hero photo is a studio shot on a flat #f7f7f7 backdrop. Cloudinary makes that backdrop
@@ -127,7 +128,9 @@ export function Hero({ content, avatar }: { content: HeroContent; avatar?: Avata
           </p>
 
           <div className="animate-rise mt-8 flex flex-wrap items-center gap-x-10 gap-y-5 [animation-delay:460ms]">
-            <Button href={primaryCta.link}>{primaryCta.label}</Button>
+            <Button href={primaryCta.link} {...cta("hero_primary", "hero")}>
+              {primaryCta.label}
+            </Button>
             {/* CMS: Avatar Video — only when enabled with a video URL. */}
             {avatar && <AvatarButton avatar={avatar} />}
             {/* Only with a real video URL — no placeholder link. */}

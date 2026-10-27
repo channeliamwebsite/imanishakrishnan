@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import type { Insight } from "@/types/content";
 import { MediaImage } from "@/components/ui/Image";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,10 +15,7 @@ export function ArticleView({ article, html }: { article: Insight; html: string 
     <article className="section-y">
       <div className="container-site">
         <Reveal className="max-w-[46rem]">
-          <Link href="/insights" className="type-button inline-flex items-center gap-2 text-burgundy hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden /> All insights
-          </Link>
-          {categories.length > 0 && <p className="type-label mt-8 text-rose">{categories.join(" · ")}</p>}
+          {categories.length > 0 && <p className="type-label text-rose">{categories.join(" · ")}</p>}
           <h1 className="type-h1 mt-4 text-foreground">{article.title}</h1>
           <p className="type-meta mt-5 flex flex-wrap items-center gap-x-2 text-subtle">
             <time dateTime={article.publishedAt}>{dateFormat.format(new Date(article.publishedAt))}</time>

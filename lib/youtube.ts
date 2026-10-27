@@ -39,4 +39,4 @@ export const youTubeThumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/hq
 
 /** Privacy-enhanced embed; autoplay is used only after the visitor clicked play. */
 export const youTubeEmbedUrl = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;

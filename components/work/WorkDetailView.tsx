@@ -1,6 +1,4 @@
-import Link from "next/link";
 import NextImage from "next/image";
-import { ArrowLeft } from "lucide-react";
 import type { WorkDetailContent } from "@/lib/content";
 import { SECTION_IDS, sectionHref } from "@/lib/sections";
 import { isCloudinaryUrl } from "@/lib/cloudinary/url";
@@ -35,13 +33,7 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
       <section className="section-y pb-0">
         <div className="container-site">
           <Reveal>
-            <Link
-              href={backHref}
-              className="type-button inline-flex items-center gap-2 text-burgundy transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="size-3.5" aria-hidden /> {copy.backLabel}
-            </Link>
-            {eyebrow && <p className="type-label mt-8 text-rose">{eyebrow}</p>}
+            {eyebrow && <p className="type-label text-rose">{eyebrow}</p>}
             <h1 className="type-h1 mt-4 text-foreground">{title}</h1>
             <span aria-hidden className="mt-6 block h-0.5 w-16 bg-burgundy" />
             <p className="type-lead mt-6 max-w-[48rem] text-foreground/85">{detail?.intro ?? item.description}</p>

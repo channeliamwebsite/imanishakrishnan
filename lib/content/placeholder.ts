@@ -13,7 +13,7 @@ import type {
   WorkDetailCopy,
   WorkItem,
 } from "@/types/content";
-import { SECTION_IDS, sectionHref, workPath } from "@/lib/sections";
+import { SECTION_IDS, sectionHref, workPath, CONNECT_PATH } from "@/lib/sections";
 import { profile } from "./profile";
 
 /**
@@ -67,9 +67,9 @@ export const siteSettings: SiteSettings = {
     // Awards live on the profile page (the homepage awards strip was removed).
     { label: "Awards", href: `${PROFILE_PATH}#awards` },
     { label: "Insights", href: sectionHref(SECTION_IDS.insights) },
-    { label: "Contact", href: sectionHref(SECTION_IDS.contact) },
+    { label: "Contact", href: CONNECT_PATH },
   ],
-  connectCta: { label: "Connect", href: sectionHref(SECTION_IDS.contact) },
+  connectCta: { label: "Connect", href: CONNECT_PATH },
   footer: {
     description:
       "Nisha Krishnan — journalist, media entrepreneur and founder of channeliam.com. Business journalism, entrepreneurship and enterprise growth.",

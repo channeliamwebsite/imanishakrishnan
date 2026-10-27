@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { Play } from "lucide-react";
 import type { AvatarVideo } from "@/types/content";
 import { VideoModal, toPlayable } from "@/components/video/VideoPlayer";
+import { track } from "@/lib/analytics";
 
 /**
  * "Meet My Avatar" — beside the hero's main button, styled like the hero's play link. Rendered
@@ -17,7 +18,10 @@ export function AvatarButton({ avatar }: { avatar: AvatarVideo }) {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          track("cta_click", { cta_name: "meet_avatar", cta_location: "hero", destination: "video" });
+          setOpen(true);
+        }}
         className="type-button group inline-flex items-center gap-4 text-[0.6875rem] text-muted transition-colors duration-300 ease-editorial hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
       >
         <span className="grid size-14 place-items-center rounded-full border border-rose/50 text-foreground transition-colors group-hover:border-burgundy">

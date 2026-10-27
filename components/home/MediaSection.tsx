@@ -34,7 +34,7 @@ function NameStrip({
   items: StripItem[];
   copy: StripCopy;
   /** Arrow-only "view all" link in the header. */
-  viewAll?: { href: string; label: string };
+  viewAll?: { href: string; label: string; analytics?: string };
 }) {
   if (items.length === 0) return null;
   const trackId = `${id}-track`;
@@ -110,7 +110,7 @@ export function MediaSection({ items, copy }: { items: MediaFeature[]; copy: Sec
       id={SECTION_IDS.media}
       copy={copy}
       items={items.map((m) => ({ id: m.id, name: m.publication, logo: m.logo, ...destination(m) }))}
-      viewAll={{ href: "/media", label: "View all press coverage" }}
+      viewAll={{ href: "/media", label: "View all press coverage", analytics: "media_view_all" }}
     />
   );
 }

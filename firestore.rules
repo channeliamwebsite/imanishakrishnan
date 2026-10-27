@@ -32,6 +32,29 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Connect page enquiries: anyone may submit one correctly shaped enquiry (no reads, no edits);
+    // only administrators can read, update (status) or delete them.
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['name', 'email', 'organisation', 'phone', 'profileUrl', 'category', 'message', 'consent', 'status', 'source', 'notified', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'category', 'message', 'consent', 'status', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && (!('organisation' in request.resource.data) || (request.resource.data.organisation is string && request.resource.data.organisation.size() <= 160))
+        && (!('phone' in request.resource.data) || (request.resource.data.phone is string && request.resource.data.phone.size() <= 40))
+        && (!('profileUrl' in request.resource.data) || (request.resource.data.profileUrl is string
+              && request.resource.data.profileUrl.size() <= 300 && request.resource.data.profileUrl.matches('^https?://.+')))
+        && (!('notified' in request.resource.data) || request.resource.data.notified is bool)
+        && request.resource.data.category in ['advisory', 'media-storytelling', 'ecosystem', 'speaking', 'press', 'other']
+        && request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 5000
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'new'
+        && (!('source' in request.resource.data) || request.resource.data.source == 'connect')
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Blog articles: the public sees published articles only.
     match /insights/{id} {
       allow read: if resource.data.published == true || isAdmin();

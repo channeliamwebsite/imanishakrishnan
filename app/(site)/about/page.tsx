@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { getAbout, getEcosystemEvents, getEcosystemPage, getTimeline } from "@/lib/content";
 import { profile as fallbackProfile } from "@/lib/content/profile";
 import { ProfileView } from "@/components/about/ProfileView";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const fallbackPage = fallbackProfile.page!;
 
@@ -34,7 +34,7 @@ export default async function AboutPage() {
   const profile = about.profile ?? fallbackProfile;
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: "About", path: "/about" }])} />
+      <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
       <ProfileView
       profile={profile}
       page={profile.page ?? fallbackPage}

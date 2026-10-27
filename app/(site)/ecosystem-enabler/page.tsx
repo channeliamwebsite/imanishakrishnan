@@ -5,8 +5,8 @@ import { cn } from "@/lib/cn";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EcosystemSections } from "@/components/ecosystem/EcosystemSections";
-import { breadcrumbLd, getSiteUrl, pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const TITLE = "Ecosystem Engagements";
 /** Default introduction (Admin → Ecosystem Enabler & events → Introduction replaces it). */
@@ -30,7 +30,7 @@ export default async function EcosystemEnablerPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbLd(await getSiteUrl(), [{ name: TITLE, path: "/ecosystem-enabler" }])} />
+      <Breadcrumbs items={[{ name: TITLE, path: "/ecosystem-enabler" }]} />
       {/* A — Hero */}
       <section className="section-y">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">

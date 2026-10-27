@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { getVideos } from "@/lib/content";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { VideoGallery } from "@/components/video/VideoGallery";
-import { breadcrumbLd, getSiteUrl, pageMetadata, videoListLd } from "@/lib/seo";
+import { getSiteUrl, pageMetadata, videoListLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 const DESCRIPTION = "Conversations, ideas, and moments worth sharing — talks, interviews and panel discussions featuring Nisha Krishnan.";
 
@@ -16,7 +17,7 @@ export default async function VideosPage() {
   const [videos, siteUrl] = await Promise.all([getVideos(), getSiteUrl()]);
   return (
     <>
-      <JsonLd data={breadcrumbLd(siteUrl, [{ name: "Videos", path: "/videos" }])} />
+      <Breadcrumbs items={[{ name: "Videos", path: "/videos" }]} />
       <JsonLd data={videoListLd(siteUrl, "/videos", videos)} />
       <section className="section-y pb-0">
         <div className="container-site">
