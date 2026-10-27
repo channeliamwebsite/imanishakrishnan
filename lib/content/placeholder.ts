@@ -71,8 +71,7 @@ export const siteSettings: SiteSettings = {
   ],
   connectCta: { label: "Connect", href: CONNECT_PATH },
   footer: {
-    description:
-      "Nisha Krishnan — journalist, media entrepreneur and founder of channeliam.com. Business journalism, entrepreneurship and enterprise growth.",
+    description: "Business journalism, entrepreneurship and enterprise growth.",
     quickLinksTitle: "Quick Links",
     connectTitle: "Contact",
     // connectText: "Contact details for collaborations, speaking and media enquiries will be published here.",
