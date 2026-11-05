@@ -19,6 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: seo.ogImage?.url ? [{ url: seo.ogImage.url, alt: seo.ogImage.alt }] : undefined,
     },
+    verification: {
+      google: "owqx3EcT8CEkqr3zrtzonz3L-_bkOwNOB63SuvrXg8Y",
+    },
   };
 }
 
