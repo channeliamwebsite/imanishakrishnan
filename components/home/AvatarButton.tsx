@@ -5,15 +5,19 @@ import { Play } from "lucide-react";
 import type { AvatarVideo } from "@/types/content";
 import { VideoModal, toPlayable } from "@/components/video/VideoPlayer";
 import { track } from "@/lib/analytics";
+import { playableVideoUrl } from "@/lib/cloudinary/url";
 
 /**
  * "Meet My Avatar" — beside the hero's main button, styled like the hero's play link. Rendered
- * only when the avatar video is enabled with a URL (CMS: Avatar Video). Nothing loads until click;
+ * only when the avatar video is enabled with a video (CMS: Avatar Video — an uploaded file, else a
+ * link). Nothing loads until click;
  * closing the modal removes the player, which stops playback.
  */
 export function AvatarButton({ avatar }: { avatar: AvatarVideo }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
+  const src = avatar.video?.url ? playableVideoUrl(avatar.video.url) : avatar.url;
+  if (!src) return null;
   return (
     <>
       <button
@@ -29,7 +33,7 @@ export function AvatarButton({ avatar }: { avatar: AvatarVideo }) {
         </span>
         {avatar.label}
       </button>
-      {open && avatar.url && <VideoModal source={toPlayable(avatar.title || avatar.label, avatar.url, avatar.poster?.url)} onClose={close} />}
+      {open && <VideoModal source={toPlayable(avatar.title || avatar.label, src, avatar.poster?.url)} onClose={close} />}
     </>
   );
 }

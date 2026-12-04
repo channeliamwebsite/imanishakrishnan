@@ -26,6 +26,14 @@ export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "image/svg+xml"];
 export const ACCEPT_ATTRIBUTE = ACCEPTED.join(",");
 
+/** Cloudinary's per-file limit for video uploads on standard plans. */
+export const MAX_VIDEO_UPLOAD_BYTES = 100 * 1024 * 1024;
+const ACCEPTED_VIDEO = ["video/mp4", "video/webm", "video/quicktime"];
+export const VIDEO_ACCEPT_ATTRIBUTE = ACCEPTED_VIDEO.join(",");
+export const isVideoFile = (file: File) => ACCEPTED_VIDEO.includes(file.type);
+/** Library entries and assets that are videos (entries from before videos existed are images). */
+export const isVideoAsset = (asset: Pick<MediaAsset, "resourceType">) => asset.resourceType === "video";
+
 export interface LibraryEntry extends MediaAsset {
   id: string;
   folder: string;
@@ -41,13 +49,26 @@ function db() {
   return firebase.db;
 }
 
-export async function uploadImage(
-  file: File,
-  { folder, alt, idToken, by }: { folder: string; alt?: string; idToken: string; by: string },
-): Promise<MediaAsset> {
+type UploadOptions = { folder: string; alt?: string; idToken: string; by: string };
+
+export async function uploadImage(file: File, options: UploadOptions): Promise<MediaAsset> {
   if (!ACCEPTED.includes(file.type)) throw new Error("Please choose a JPG, PNG, WebP, AVIF, GIF or SVG image.");
   if (file.size > MAX_UPLOAD_BYTES) throw new Error("Images must be 10 MB or smaller.");
+  return upload(file, "image", options);
+}
 
+export async function uploadVideo(file: File, options: UploadOptions): Promise<MediaAsset> {
+  if (!isVideoFile(file)) throw new Error("Please choose an MP4, WebM or MOV video.");
+  if (file.size > MAX_VIDEO_UPLOAD_BYTES) throw new Error("Videos must be 100 MB or smaller.");
+  return upload(file, "video", options);
+}
+
+/** Signed direct upload (the signature does not depend on the resource type) and library record. */
+async function upload(
+  file: File,
+  resourceType: "image" | "video",
+  { folder, alt, idToken, by }: UploadOptions,
+): Promise<MediaAsset> {
   const signed = await signCloudinaryUpload(idToken, folder);
   if (!signed.ok) throw new Error(signed.error);
   const { cloudName, apiKey, timestamp, signature } = signed.upload;
@@ -59,7 +80,7 @@ export async function uploadImage(
   form.append("signature", signature);
   form.append("folder", signed.upload.folder);
 
-  const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resourceType}/upload`, {
     method: "POST",
     body: form,
   });
@@ -82,6 +103,7 @@ export async function uploadImage(
     width: result.width,
     height: result.height,
     alt: alt?.trim() || undefined,
+    ...(resourceType === "video" ? { resourceType } : {}),
   };
   await addDoc(collection(db(), PRIVATE_COLLECTIONS.mediaLibrary), {
     ...asset,
@@ -112,10 +134,17 @@ export async function updateLibraryAlt(id: string, alt: string): Promise<void> {
 
 /** Deletes the file from Cloudinary and its library record. */
 export async function deleteLibraryEntry(entry: LibraryEntry, idToken: string): Promise<void> {
-  const result = await deleteCloudinaryAsset(idToken, entry.publicId);
+  const result = await deleteCloudinaryAsset(idToken, entry.publicId, isVideoAsset(entry) ? "video" : "image");
   if (!result.ok) throw new Error(result.error);
   await deleteDoc(doc(db(), PRIVATE_COLLECTIONS.mediaLibrary, entry.id));
 }
 
 /** The MediaAsset to store in content from a library entry (library-only fields dropped). */
-export const toAsset = ({ url, publicId, width, height, alt }: LibraryEntry): MediaAsset => ({ url, publicId, width, height, alt });
+export const toAsset = ({ url, publicId, width, height, alt, resourceType }: LibraryEntry): MediaAsset => ({
+  url,
+  publicId,
+  width,
+  height,
+  alt,
+  ...(resourceType === "video" ? { resourceType } : {}),
+});

@@ -6,7 +6,7 @@
  * ├── hero/  profile/  timeline/
  * ├── work/{channeliam, she-power, startup-studio, advisory}/
  * ├── achievements/  media/  speaking/  insights/  testimonials/
- * └── statistics/  logos/  site/
+ * └── statistics/  logos/  site/  videos/
  */
 export const CLOUDINARY_ROOT_FOLDER = "nisha-krishnan";
 
@@ -35,6 +35,8 @@ export const CLOUDINARY_FOLDERS = {
   logos: folder("logos"),
   /** Branding and SEO images (share image, etc.). */
   site: folder("site"),
+  /** Video files uploaded through the admin (e.g. the homepage avatar video). */
+  videos: folder("videos"),
 } as const;
 
 type Leaves<T> = T extends string ? T : { [K in keyof T]: Leaves<T[K]> }[keyof T];

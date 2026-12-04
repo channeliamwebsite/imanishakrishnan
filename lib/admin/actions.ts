@@ -86,7 +86,11 @@ export async function signCloudinaryUpload(
 }
 
 /** Deletes an uploaded asset from Cloudinary. Only assets under the site's root folder. */
-export async function deleteCloudinaryAsset(idToken: string, publicId: string): Promise<ActionResult> {
+export async function deleteCloudinaryAsset(
+  idToken: string,
+  publicId: string,
+  resourceType: "image" | "video" = "image",
+): Promise<ActionResult> {
   return guard(idToken, async () => {
     if (!isCloudinaryConfigured) return { ok: false, error: "Cloudinary is not configured on the server." };
     if (
@@ -97,7 +101,8 @@ export async function deleteCloudinaryAsset(idToken: string, publicId: string): 
     ) {
       return { ok: false, error: "Only assets uploaded through the admin can be deleted." };
     }
-    const result = (await cloudinary.uploader.destroy(publicId, { invalidate: true })) as { result?: string };
+    if (resourceType !== "image" && resourceType !== "video") return { ok: false, error: "Unknown asset type." };
+    const result = (await cloudinary.uploader.destroy(publicId, { invalidate: true, resource_type: resourceType })) as { result?: string };
     if (result.result !== "ok" && result.result !== "not found") {
       return { ok: false, error: "Cloudinary could not delete the asset." };
     }

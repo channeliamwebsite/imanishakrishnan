@@ -660,15 +660,28 @@ export const ECOSYSTEM_EVENT_FIELDS: FieldDef[] = [
 export const AVATAR_FIELDS: FieldDef[] = [
   { kind: "toggle", key: "enabled", label: "Show the button on the homepage" },
   { kind: "text", key: "label", label: "Button label", placeholder: "Meet My Avatar" },
-  { kind: "text", key: "title", label: "Video title" },
+  { kind: "text", key: "title", label: "Video title", help: "Shown under the player. Empty: the button label." },
+  {
+    kind: "video",
+    key: "video",
+    label: "Video",
+    folder: CLOUDINARY_FOLDERS.videos,
+    help: "Upload an MP4, WebM or MOV (up to 100 MB), or choose one already in the media library. Replacing it here and saving updates the homepage — no code change needed.",
+  },
   {
     kind: "text",
     key: "url",
-    label: "Video URL",
+    label: "Or a video link",
     placeholder: "https://…",
-    help: "A YouTube link, or a direct video file link (e.g. a Cloudinary .mp4).",
+    help: "Only used when no video is selected above: a YouTube link, or a direct video file link.",
   },
-  { kind: "image", key: "poster", label: "Poster image (optional)", folder: CLOUDINARY_FOLDERS.site },
+  {
+    kind: "image",
+    key: "poster",
+    label: "Poster image (optional)",
+    folder: CLOUDINARY_FOLDERS.site,
+    help: "Shown in the player before the video starts (uploaded videos only; YouTube shows its own).",
+  },
 ];
 
 export const EDITORIAL_CATEGORY_OPTIONS = [
