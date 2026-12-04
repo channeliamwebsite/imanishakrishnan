@@ -632,7 +632,11 @@ export const avatarVideoSchema: z.ZodType<AvatarVideo> = z
     enabled: flag,
     label: text.transform((v) => v || "Meet My Avatar"),
     title: optional,
+    video: optionalMedia.transform((m) => (m?.url ? m : undefined)),
     url: optionalUrl("Video URL"),
     poster: optionalMedia.transform((m) => (m?.url ? m : undefined)),
   })
-  .refine((v) => !v.enabled || !!v.url, { message: "Add the video URL before enabling the button", path: ["url"] });
+  .refine((v) => !v.enabled || !!v.video?.url || !!v.url, {
+    message: "Upload or choose a video (or add a YouTube link) before enabling the button",
+    path: ["video"],
+  });

@@ -9,6 +9,7 @@ import { ACCEPT_ATTRIBUTE, uploadImage } from "@/lib/cms/media";
 import { useAdminAuth } from "../AdminAuth";
 import { AdminButton, Notice, SelectInput, TextArea, TextInput, Toggle } from "../ui";
 import { ImageField } from "./ImageField";
+import { VideoField } from "./VideoField";
 import { parseYouTubeId, youTubeThumbnail } from "@/lib/youtube";
 
 /**
@@ -166,6 +167,17 @@ function Field({
           error={error ?? errors[join(path, "url")]}
           allowCrop={field.crop !== false}
           withCaption={field.caption}
+        />
+      );
+    case "video":
+      return (
+        <VideoField
+          label={field.label}
+          help={field.help}
+          folder={field.folder}
+          value={value as MediaAsset | undefined}
+          onChange={onChange}
+          error={error ?? errors[join(path, "url")]}
         />
       );
     case "images":

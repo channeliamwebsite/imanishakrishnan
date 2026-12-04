@@ -335,12 +335,12 @@ export async function getEditorialVideos(): Promise<VideoItem[]> {
   return settle(await loadList(COLLECTIONS.editorialVideos, item(editorialVideoSchema)), []);
 }
 
-/** The homepage "Meet My Avatar" video; null unless enabled with a URL. */
+/** The homepage "Meet My Avatar" video; null unless enabled with a video file or URL. */
 export async function getAvatarVideo(): Promise<AvatarVideo | null> {
   "use cache";
   cacheTag(COLLECTIONS.avatar);
   const avatar = settle(await loadSingleton(COLLECTIONS.avatar, (raw) => parseWith(avatarVideoSchema, raw)), null);
-  return avatar?.enabled && avatar.url ? avatar : null;
+  return avatar?.enabled && (avatar.video?.url || avatar.url) ? avatar : null;
 }
 
 /* ------------------------------------------------------------------ */

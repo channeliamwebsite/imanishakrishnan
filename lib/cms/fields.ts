@@ -25,6 +25,8 @@ export type FieldDef =
       caption?: boolean;
     })
   | (Base & { kind: "images"; folder: CloudinaryFolder; crop?: boolean; caption?: boolean })
+  /** A video file uploaded to (or chosen from) the media library. */
+  | (Base & { kind: "video"; folder: CloudinaryFolder })
   /**
    * A button/link: { label, href } by default. `hrefKey` names the address property for data
    * stored under another key (the hero's main button is { label, link }).

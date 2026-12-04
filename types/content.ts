@@ -536,7 +536,9 @@ export interface AvatarVideo {
   enabled: boolean;
   label: string;
   title?: string;
-  /** A YouTube URL or a direct https video file URL. */
+  /** Video file uploaded to / chosen from the CMS media library. Takes precedence over `url`. */
+  video?: MediaAsset;
+  /** A YouTube URL or a direct https video file URL (used when no video file is selected). */
   url?: string;
   poster?: MediaAsset;
 }

@@ -107,7 +107,9 @@ Public pages  ◄── cached getters (published collections only, validated, p
 - New folders: `statistics`, `blog`, `logos`, `site`.
 - Each upload is recorded in `mediaLibrary/{id}` (admin-only) with its url, publicId, size, format, folder and alt text.
 - Image fields support upload, pick-from-library, replace, remove and alt text.
-- Deleting from Cloudinary is a server action limited to the site's root folder.
+- Video fields (`kind: "video"`) upload MP4/WebM/MOV files (up to 100 MB) to the `videos` folder, or pick a video from the library; the entry is stored with `resourceType: "video"`. Non-MP4/WebM files are played as `.mp4` (Cloudinary converts on delivery).
+- The homepage "Meet My Avatar" video (`avatar/main`, admin → Avatar Video) uses a video field; its link field is only a fallback when no file is selected.
+- Deleting from Cloudinary is a server action limited to the site's root folder (images and videos).
 
 ### Blogs
 - The published store is `insights/{id}` (existing type). It gains author, categories, tags, SEO, an HTML body and timestamps.

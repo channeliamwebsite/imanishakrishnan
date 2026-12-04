@@ -105,3 +105,28 @@ export function transformCloudinaryUrl(value: string, transform: CloudinaryTrans
 /** A crop in pixels of the original image, as a Cloudinary transformation component. */
 export const cropComponent = ({ x, y, width, height }: { x: number; y: number; width: number; height: number }) =>
   `c_crop,x_${Math.round(x)},y_${Math.round(y)},w_${Math.round(width)},h_${Math.round(height)}`;
+
+/**
+ * A Cloudinary video asset (…/video/upload/…) as a URL every browser can play: files in other
+ * containers (e.g. an iPhone .mov) are delivered as .mp4, which Cloudinary converts on request.
+ * The uploaded file itself is never changed. Other URLs are returned unchanged.
+ */
+export function playableVideoUrl(value: string): string {
+  if (!isCloudinaryUrl(value)) return value;
+  const url = new URL(value);
+  const [, , resourceType] = url.pathname.match(DELIVERY_PATH)!;
+  if (resourceType !== "video" || /\.(mp4|webm)$/i.test(url.pathname)) return value;
+  url.pathname = /\.[a-z0-9]+$/i.test(url.pathname) ? url.pathname.replace(/\.[a-z0-9]+$/i, ".mp4") : `${url.pathname}.mp4`;
+  return url.toString();
+}
+
+/** A still frame of a Cloudinary video (for admin thumbnails). Other URLs are returned unchanged. */
+export function videoStillUrl(value: string, width = 480): string {
+  if (!isCloudinaryUrl(value)) return value;
+  const url = new URL(value);
+  const [, cloud, resourceType, rest] = url.pathname.match(DELIVERY_PATH)!;
+  if (resourceType !== "video") return value;
+  const still = rest.replace(/\.[a-z0-9]+$/i, "") + ".jpg";
+  url.pathname = `/${cloud}/video/upload/so_auto,c_limit,w_${Math.round(width)},q_auto/${still}`;
+  return url.toString();
+}

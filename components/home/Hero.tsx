@@ -131,7 +131,7 @@ export function Hero({ content, avatar }: { content: HeroContent; avatar?: Avata
             <Button href={primaryCta.link} {...cta("hero_primary", "hero")}>
               {primaryCta.label}
             </Button>
-            {/* CMS: Avatar Video — only when enabled with a video URL. */}
+            {/* CMS: Avatar Video — only when enabled with a video file or link. */}
             {avatar && <AvatarButton avatar={avatar} />}
             {/* Only with a real video URL — no placeholder link. */}
             {secondaryCta?.url && (
