@@ -40,11 +40,11 @@ export const HERO_FIELDS: FieldDef[] = [
   {
     kind: "group",
     key: "secondaryCta",
-    label: "Video button",
-    help: "The button is shown only when a video link is set.",
+    label: "Second button",
+    help: "A plain link beside the main button (e.g. Business Advisory → /work/strategic-business-advisory). Shown only when a link is set.",
     fields: [
       { kind: "text", key: "label", label: "Button text" },
-      { kind: "text", key: "url", label: "Video link", placeholder: "https://…" },
+      { kind: "text", key: "url", label: "Link", placeholder: "/work/strategic-business-advisory", help: linkHelp },
     ],
   },
   { kind: "image", key: "image", label: "Portrait", folder: CLOUDINARY_FOLDERS.hero },

@@ -1,5 +1,4 @@
-import type { AvatarVideo, HeroContent } from "@/types/content";
-import { AvatarButton } from "./AvatarButton";
+import type { HeroContent } from "@/types/content";
 import { Button } from "@/components/ui/Button";
 import { MediaImage } from "@/components/ui/Image";
 import { withCloudinaryTransformation } from "@/lib/cloudinary/url";
@@ -31,7 +30,7 @@ function splitName(name: string) {
 const splitOn = (value: string, separator: string) =>
   value.split(separator).map((part) => part.trim()).filter(Boolean);
 
-/** External video links open in a new tab. */
+/** External links open in a new tab; site pages (e.g. /work/…) open in place. */
 function secondaryLinkProps(url: string) {
   return /^https?:\/\//.test(url) ? { href: url, target: "_blank", rel: "noopener noreferrer" } : { href: url };
 }
@@ -40,7 +39,7 @@ function secondaryLinkProps(url: string) {
  * Reference composition (1440px): copy column ~45% inside the container,
  * portrait fills the remaining ~55% and bleeds to the right viewport edge.
  */
-export function Hero({ content, avatar }: { content: HeroContent; avatar?: AvatarVideo | null }) {
+export function Hero({ content }: { content: HeroContent }) {
   const { eyebrow, name, designation, roles, identity, tagline, description, primaryCta, secondaryCta, image, location } = content;
   const { greeting, lines } = splitName(name);
   const eyebrowWords = splitOn(eyebrow, "|");
@@ -127,15 +126,14 @@ export function Hero({ content, avatar }: { content: HeroContent; avatar?: Avata
             {description}
           </p>
 
-          <div className="animate-rise mt-8 flex flex-wrap items-center gap-x-10 gap-y-5 [animation-delay:460ms]">
+          <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:460ms]">
             <Button href={primaryCta.link} {...cta("hero_primary", "hero")}>
               {primaryCta.label}
             </Button>
-            {/* CMS: Avatar Video — only when enabled with a video file or link. */}
-            {avatar && <AvatarButton avatar={avatar} />}
-            {/* Only with a real video URL — no placeholder link. */}
+            {/* CMS: Homepage → Hero → Second button (e.g. Business Advisory). A plain link beside the
+                main button, same height; shown only when a link is set — no placeholder link. */}
             {secondaryCta?.url && (
-              <Button {...secondaryLinkProps(secondaryCta.url)} variant="ghost" icon="play">
+              <Button {...secondaryLinkProps(secondaryCta.url)} variant="outline" icon="arrow" {...cta("hero_secondary", "hero")}>
                 {secondaryCta.label}
               </Button>
             )}

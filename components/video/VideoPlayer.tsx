@@ -29,7 +29,7 @@ export const videoCategoryLabel = (c: VideoItem["category"]) => VIDEO_CATEGORY_L
 export type PlayableSource = { title: string; youtubeId?: string; fileUrl?: string; poster?: string };
 
 /**
- * Full-screen video player, shared by the Video Gallery, Ecosystem Enabler and Meet My Avatar.
+ * Full-screen video player, shared by the Video Gallery, Editorial Insights and Ecosystem Enabler.
  *
  * Rendered through a portal on <body>: a transformed ancestor (e.g. the hero's rise animation)
  * would otherwise turn `position: fixed` into "relative to that ancestor", misplacing the overlay

@@ -4,7 +4,6 @@ import { COLLECTIONS, LIST_META_DOC_ID, type CollectionName } from "@/lib/fireba
 import { getAllDocuments, getPublishedDocuments, getPublishedDocumentsWhere, getSingleton } from "@/lib/firebase/firestore";
 import type {
   AboutContent,
-  AvatarVideo,
   EcosystemEvent,
   EcosystemPage,
   PressArticle,
@@ -29,7 +28,6 @@ import type {
 import { parseHero, parseStatistic, selectActiveStatistics, type Parsed } from "./normalize";
 import {
   aboutSchema,
-  avatarVideoSchema,
   ecosystemEventSchema,
   ecosystemPageSchema,
   editorialVideoSchema,
@@ -333,14 +331,6 @@ export async function getEditorialVideos(): Promise<VideoItem[]> {
   "use cache";
   cacheTag(COLLECTIONS.editorialVideos);
   return settle(await loadList(COLLECTIONS.editorialVideos, item(editorialVideoSchema)), []);
-}
-
-/** The homepage "Meet My Avatar" video; null unless enabled with a video file or URL. */
-export async function getAvatarVideo(): Promise<AvatarVideo | null> {
-  "use cache";
-  cacheTag(COLLECTIONS.avatar);
-  const avatar = settle(await loadSingleton(COLLECTIONS.avatar, (raw) => parseWith(avatarVideoSchema, raw)), null);
-  return avatar?.enabled && (avatar.video?.url || avatar.url) ? avatar : null;
 }
 
 /* ------------------------------------------------------------------ */

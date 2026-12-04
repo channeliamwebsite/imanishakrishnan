@@ -17,7 +17,7 @@ query strings).
 | `navigation_click` | Header, mobile-menu and footer navigation links | `nav_location` (`header` / `mobile_menu` / `footer`), `destination`, `page_path` |
 | `outbound_click` | Other links to external sites | `destination`, `cta_location`, `page_path` — **do not send to GA4** if Enhanced Measurement "Outbound clicks" is on (it already records them) |
 | `mobile_menu_open` / `mobile_menu_close` | Menu button | `page_path` |
-| `video_start` | A video player opens (gallery, editorial, ecosystem, avatar) | `content_type`, `video_provider`, `video_id`, `video_title`, `page_path` |
+| `video_start` | A video player opens (gallery, editorial, ecosystem) | `content_type`, `video_provider`, `video_id`, `video_title`, `page_path` |
 | `contact_topic_select` | A topic card on /connect | `form_name`, `enquiry_category` |
 | `contact_form_start` | First interaction with the enquiry form | `form_name` |
 | `contact_form_submit` | A valid form is sent (attempt — **not** a lead) | `form_name`, `enquiry_category` |
@@ -25,7 +25,7 @@ query strings).
 | `contact_form_success` | **Only** after the server confirmed the enquiry was saved (not for spam-trap or email-only outcomes); once per page view | `form_name`, `enquiry_category` |
 
 `cta_name` values: `connect` (header / mobile_menu / footer_cta), `send_enquiry`, `email`,
-`social_linkedin|facebook|x|instagram|youtube`, `hero_primary`, `meet_avatar`, `media_view_all`,
+`social_linkedin|facebook|x|instagram|youtube`, `hero_primary`, `hero_secondary`, `media_view_all`,
 `awards_view_all`, `ecosystem_explore`, `work_learn_more`, `article_open`.
 
 Left to **GA4 Enhanced Measurement** (no custom code, avoids duplicates): page views including
