@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAvatarVideo, getHomeContent, getSiteSettings, getSocialLinks } from "@/lib/content";
+import { getHomeContent, getSiteSettings, getSocialLinks } from "@/lib/content";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { pageMetadata, siteGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,10 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [content, { sections, seo }, avatar, socialLinks] = await Promise.all([
+  const [content, { sections, seo }, socialLinks] = await Promise.all([
     getHomeContent(),
     getSiteSettings(),
-    getAvatarVideo(),
     getSocialLinks(),
   ]);
 
@@ -34,7 +33,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={graph} />
       <HashScroll />
-      <Hero content={content.hero} avatar={avatar} />
+      <Hero content={content.hero} />
       <ImpactStats items={content.statistics} />
       <AboutSection content={content.about} timeline={content.timeline} />
       <WorkSection items={content.work} copy={sections.work} />
