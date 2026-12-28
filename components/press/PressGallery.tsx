@@ -126,6 +126,7 @@ function Clipping({ article, onOpen, sizes, className }: { article: PressArticle
       </div>
       <p className="type-meta mt-4 text-rose">{meta(article)}</p>
       <p className="type-h4 mt-1.5 text-foreground transition-colors group-hover:text-burgundy">{article.headline}</p>
+      {article.description && <p className="type-small mt-2 line-clamp-2 text-muted">{article.description}</p>}
     </button>
   );
 }

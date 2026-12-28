@@ -11,15 +11,15 @@ import { ViewAllArrow } from "@/components/ui/ViewAllArrow";
 import { NewsGallery } from "./NewsGallery";
 import { EcosystemCollage } from "./EcosystemCollage";
 import { cta } from "@/lib/analytics";
+import { ABOUT, WORK_WITH_NISHA, biographyWithAdvisoryLaunched } from "@/lib/content/page-copy";
+import { CopySections } from "@/components/page/CopySections";
+import { Button } from "@/components/ui/Button";
 
 const ECOSYSTEM_PATH = "/ecosystem-enabler";
 /** Default introduction of the Ecosystem Enabler section (editable in Admin → Ecosystem section). */
 const ECOSYSTEM_INTRO = [
   "Beyond journalism, Nisha brings people, ideas and opportunities together. Through conversations, industry engagements and business events, she helps build connections across entrepreneurship, innovation, leadership and the wider business ecosystem.",
 ];
-
-/** Small numbered marker used for achievements. */
-const num = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Soft fade of the /about portrait into the background: an opaque centre, a longer fade over the
@@ -102,9 +102,10 @@ function Paragraphs({ items, visible, className, more = "Read more" }: { items: 
 }
 
 /**
- * The /about page: 1 Introduction (name, roles, opening paragraph, portrait), 2 Biography (the
+ * The /about page: 1 Introduction (heading, roles, summary, portrait), 2 Biography (the
  * story beside the My Story photograph), 3 Timeline, 4–5 Impact (Ecosystem Enabler, Expertise In),
- * 6 Awards & Recognition (gallery, archive, news clippings) and 7 the closing Leadership Philosophy.
+ * 6 Awards & Recognition (gallery and news clippings; the written list is on /awards), 7 Leadership
+ * Philosophy and Work With Nisha.
  * Everything comes from the CMS (about/main → profile, the timeline collection, ecosystem/main →
  * about and the ecosystem events) or the built-in content; sections and fields without content are
  * omitted. Rendered by app/(site)/about/page.tsx (below the breadcrumb) and by the admin preview.
@@ -120,7 +121,7 @@ export function ProfileView({
   timeline: TimelineEntry[];
   ecosystem?: AboutEcosystem;
 }) {
-  const [opening, ...story] = profile.detailedBio;
+  const story = biographyWithAdvisoryLaunched(profile.detailedBio);
   const portrait = uploaded(profile.intro?.image) ? profile.intro!.image : undefined;
   const storyImage = uploaded(profile.storyImage) ? profile.storyImage : undefined;
   // "Award-Winning Journalist · Media Entrepreneur · …" → a quiet line of roles under the name.
@@ -157,12 +158,12 @@ export function ProfileView({
       <section id="intro" className="section-y">
         {/* Top-aligned: the heading sits right under the breadcrumb instead of being centred against the portrait. */}
         <div className="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          <Reveal className={cn(portrait ? "lg:col-span-7" : "lg:col-span-10")}>
+          <div className={cn("animate-rise", portrait ? "lg:col-span-7" : "lg:col-span-10")}>
             <p className="type-label flex items-center gap-4 text-rose">
               {page.eyebrow}
               <span aria-hidden className="block h-px w-12 bg-rose/50" />
             </p>
-            <h1 className="type-h1 mt-4 text-foreground">{page.title}</h1>
+            <h1 className="type-h1 mt-4 text-foreground">{ABOUT.heading}</h1>
             <span aria-hidden className="mt-5 block h-0.5 w-16 bg-burgundy" />
             {roles.length > 0 && (
               <ul className="type-caps mt-6 flex max-w-[40rem] flex-wrap gap-x-3 gap-y-1.5 text-[0.75rem] leading-relaxed text-foreground/70">
@@ -178,13 +179,13 @@ export function ProfileView({
                 ))}
               </ul>
             )}
-            {opening && <p className="type-lead mt-6 max-w-[38rem] text-foreground/85">{opening}</p>}
+            <p className="type-lead mt-6 max-w-[38rem] text-foreground/85">{ABOUT.summary}</p>
             {profile.intro?.quote && (
               <blockquote className="mt-7 max-w-[34rem] border-l-2 border-burgundy pl-6">
                 <p className="type-quote text-[clamp(1.125rem,1.5vw,1.375rem)] text-foreground">{profile.intro.quote}</p>
               </blockquote>
             )}
-          </Reveal>
+          </div>
           {portrait && (
             <Reveal delay={0.1} className="lg:sticky lg:top-28 lg:col-span-5">
               {/* No frame: the portrait fades softly into the cream page via a CSS mask. */}
@@ -278,7 +279,7 @@ export function ProfileView({
           <div className="container-site section-rule grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-5">
               <SectionHeading label="Connecting Ecosystems" title={eco?.heading || "Ecosystem Enabler"} />
-              <Paragraphs items={ecoIntro} visible={2} className="max-w-[34rem]" />
+              <Paragraphs items={ecoIntro.slice(0, 1)} visible={1} className="max-w-[34rem]" />
               <Link
                 href={ECOSYSTEM_PATH}
                 {...cta("ecosystem_explore", "about")}
@@ -307,41 +308,9 @@ export function ProfileView({
                 <li key={i} id={x.anchor} className="scroll-mt-28 border-t hairline pt-5">
                   <h3 className="type-h4 text-foreground">{x.title}</h3>
                   {x.description && <p className="type-small mt-2 text-foreground/75">{x.description}</p>}
-                  {(x.details?.length || x.strengths) && (
-                    <details className="group mt-2">
-                      <summary className="type-meta inline-flex cursor-pointer list-none items-center gap-2 text-burgundy hover:text-foreground [&::-webkit-details-marker]:hidden">
-                        <span className="group-open:hidden">More</span>
-                        <span className="hidden group-open:inline">Less</span>
-                      </summary>
-                      {x.details?.map((d, j) => (
-                        <p key={j} className="type-small mt-2 text-muted">
-                          {d}
-                        </p>
-                      ))}
-                      {x.strengths && (
-                        <p className="type-small mt-2 text-muted">
-                          <span className="type-label mr-2 text-rose">Core strengths</span>
-                          {x.strengths}
-                        </p>
-                      )}
-                    </details>
-                  )}
                 </li>
               ))}
             </ul>
-            {profile.expertise.distinctiveStrength.heading && (
-              <details className="group mt-6 border-l-2 border-burgundy pl-6">
-                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <span className="type-h4 text-foreground">{profile.expertise.distinctiveStrength.heading}</span>
-                  <span className="type-meta ml-3 text-burgundy group-open:hidden">Read more</span>
-                </summary>
-                <div className="prose-editorial type-body mt-3 max-w-[46rem] text-foreground/80">
-                  {[...profile.expertise.intro.slice(1), ...profile.expertise.distinctiveStrength.paragraphs].map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-              </details>
-            )}
           </div>
         </section>
       )}
@@ -361,30 +330,10 @@ export function ProfileView({
           </Reveal>
           {gallery.length > 0 && <AwardsGallery items={gallery} compact />}
 
-          {/* Text archive: every achievement, with or without an image. */}
-          <div className="mt-6 grid gap-x-grid gap-y-8 md:grid-cols-2">
-            {profile.achievements.groups.map((group, g) => {
-              const offset = profile.achievements.groups.slice(0, g).reduce((sum, prev) => sum + prev.items.length, 0);
-              return (
-                <div key={g}>
-                  <h3 className="type-caps flex items-center gap-4 text-rose">
-                    {group.heading}
-                    <span aria-hidden className="block h-px flex-1 bg-rose/25" />
-                  </h3>
-                  <ul className="mt-4 space-y-4">
-                    {group.items.map((a, i) => (
-                      <li key={i} className="flex gap-4">
-                        <span className="type-figure text-lg leading-snug text-burgundy/70">{num(offset + i + 1)}</span>
-                        <div>
-                          <h4 className="type-h4 text-foreground">{a.title}</h4>
-                          {a.description && <p className="type-small mt-1 line-clamp-2 text-muted">{a.description}</p>}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+          <div className="mt-8">
+            <Button href="/awards" variant="text" {...cta("awards_view_all", "about")}>
+              See all awards and recognition
+            </Button>
           </div>
 
           {news && clippings.length > 0 && (
@@ -421,6 +370,8 @@ export function ProfileView({
           </Reveal>
         </div>
       </section>
+
+      <CopySections sections={[WORK_WITH_NISHA]} location="about_work_with_nisha" />
     </>
   );
 }

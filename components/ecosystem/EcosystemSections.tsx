@@ -54,7 +54,7 @@ export function EcosystemSections({ events, videos }: { events: EcosystemEvent[]
           <div className="container-site section-rule">
             <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <Reveal>
-                <SectionHeading label="Events & Gatherings" title="Moments from the Ecosystem" />
+                <SectionHeading label="Events & Gatherings" title="Moments From the Ecosystem" />
               </Reveal>
               {categories.length > 1 && (
                 <FilterBar

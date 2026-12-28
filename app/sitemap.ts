@@ -5,13 +5,13 @@ import { resolveSiteUrl } from "@/lib/site-url";
 const PAGES = [
   "/",
   "/about",
+  "/speaking",
   "/awards",
   "/media",
   "/videos",
   "/editorial-insights",
   "/ecosystem-enabler",
   "/connect",
-  "/insights",
   "/testimonials",
   "/privacy",
   "/terms",
@@ -24,6 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PAGES.map((path) => ({ url: `${siteUrl}${path === "/" ? "" : path}` })),
     ...workSlugs.map((slug) => ({ url: `${siteUrl}/work/${slug}` })),
-    ...insights.map((a) => ({ url: `${siteUrl}/insights/${a.slug}`, lastModified: a.publishedAt })),
+    ...insights.map((a) => ({ url: `${siteUrl}/insights/${a.slug}`, lastModified: a.updatedAt || a.publishedAt })),
   ];
 }

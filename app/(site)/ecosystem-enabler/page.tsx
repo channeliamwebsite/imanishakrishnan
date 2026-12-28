@@ -7,26 +7,22 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EcosystemSections } from "@/components/ecosystem/EcosystemSections";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { CopySections } from "@/components/page/CopySections";
+import { ECOSYSTEM } from "@/lib/content/page-copy";
 
-const TITLE = "Ecosystem Engagements";
-/** Default introduction (Admin → Ecosystem Enabler & events → Introduction replaces it). */
-const DEFAULT_INTRO =
-  "Business, entrepreneurship, innovation and leadership events Nisha Krishnan has taken part in — conversations, gatherings and engagements across the business ecosystem.";
-const DESCRIPTION =
-  "How Nisha Krishnan connects people, ideas, institutions, businesses and opportunities — summits, gatherings and conversations.";
+/** Breadcrumb and image description; heading, introduction and sections: ECOSYSTEM in lib/content/page-copy.ts. */
+const TITLE = "Startup Ecosystem";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getEcosystemPage();
-  return pageMetadata({ title: TITLE, description: page.intro || DESCRIPTION, path: "/ecosystem-enabler", image: page.heroImage });
+  return pageMetadata({ path: "/ecosystem-enabler", image: page.heroImage });
 }
 
-/** Everything comes from the CMS (Ecosystem Enabler); sections without published content are omitted. */
+/** Photographs, events and videos come from the CMS (Ecosystem Enabler); empty sections are omitted. */
 export default async function EcosystemEnablerPage() {
   const [page, events, videos] = await Promise.all([getEcosystemPage(), getEcosystemEvents(), getEcosystemVideos()]);
   const impact = page.impact;
   const hasImpact = !!impact && (impact.paragraphs.length > 0 || !!impact.image);
-  const hasEventPhotos = events.some((e) => e.images.some((m) => m.url));
-  const empty = !hasEventPhotos && videos.length === 0 && !hasImpact;
 
   return (
     <>
@@ -34,12 +30,12 @@ export default async function EcosystemEnablerPage() {
       {/* A — Hero */}
       <section className="section-y">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className={cn(page.heroImage ? "lg:col-span-6" : "lg:col-span-10")}>
+          <div className={cn("animate-rise", page.heroImage ? "lg:col-span-6" : "lg:col-span-10")}>
             <p className="type-label text-rose">{page.title || "Ecosystem Enabler"}</p>
-            <h1 className="type-h1 mt-4 text-foreground">{TITLE}</h1>
+            <h1 className="type-h1 mt-4 text-foreground">{ECOSYSTEM.heading}</h1>
             <span aria-hidden className="mt-6 block h-0.5 w-16 bg-burgundy" />
-            <p className="type-lead mt-6 max-w-[40rem] whitespace-pre-line text-foreground/85">{page.intro || DEFAULT_INTRO}</p>
-          </Reveal>
+            <p className="type-lead mt-6 max-w-[40rem] text-foreground/85">{ECOSYSTEM.intro}</p>
+          </div>
           {page.heroImage && (
             <Reveal delay={0.08} className="lg:col-span-6">
               <NextImage
@@ -55,6 +51,8 @@ export default async function EcosystemEnablerPage() {
           )}
         </div>
       </section>
+
+      <CopySections sections={ECOSYSTEM.lead} location="ecosystem" />
 
       {/* B–D — Event photography (grouped by event), Featured Conversations, Conversations That Matter */}
       <EcosystemSections events={events} videos={videos} />
@@ -89,13 +87,7 @@ export default async function EcosystemEnablerPage() {
         </section>
       )}
 
-      {empty && (
-        <section className="pb-section">
-          <div className="container-site">
-            <p className="type-body text-muted">Events and conversations will appear here once they are published.</p>
-          </div>
-        </section>
-      )}
+      <CopySections sections={ECOSYSTEM.closing} location="ecosystem" />
     </>
   );
 }

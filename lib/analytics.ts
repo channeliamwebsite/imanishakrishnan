@@ -40,7 +40,7 @@ export function track(event: AnalyticsEvent, params: Params = {}): void {
 
 /**
  * Data attributes read by the delegated click listener (components/analytics/ClickEvents.tsx):
- *   data-analytics-cta="hero_primary"            → cta_click { cta_name, cta_location, destination }
+ *   data-analytics-cta="book_appointment"        → cta_click { cta_name, cta_location, destination }
  *   data-analytics-cta-location="hero"           (optional; defaults to header / footer / content)
  *   data-analytics-nav="header" | "mobile_menu" | "footer" → navigation_click { nav_location, destination }
  */

@@ -76,7 +76,7 @@ function NameStrip({
                   />
                 ) : (
                   // Text name until verified logos are uploaded to Cloudinary.
-                  <span className="block whitespace-nowrap font-sans text-[clamp(1.125rem,1.4vw,1.375rem)] font-semibold leading-none text-foreground/55 transition-colors duration-300 hover:text-foreground/85">
+                  <span className="block whitespace-nowrap font-sans text-[clamp(1.125rem,1.4vw,1.375rem)] font-semibold leading-none text-foreground/70 transition-colors duration-300 hover:text-foreground/85">
                     {item.name}
                   </span>
                 );

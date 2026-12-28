@@ -87,7 +87,10 @@ export function WorkSection({ items, copy }: { items: WorkItem[]; copy: SectionC
                         {...linkProps(cardHref(item))}
                         className="type-button inline-flex items-center gap-3 self-start pt-4 text-burgundy transition-colors hover:text-foreground"
                       >
-                        {item.cta.label}
+                        <span>
+                          {item.cta.label}
+                          <span className="sr-only">: {item.title}</span>
+                        </span>
                         <ArrowRight
                           className="size-3.5 transition-transform duration-300 ease-editorial group-hover:translate-x-1"
                           aria-hidden

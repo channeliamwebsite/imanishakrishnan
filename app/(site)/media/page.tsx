@@ -4,13 +4,10 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { PressGallery } from "@/components/press/PressGallery";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-
-const TITLE = "In the Media";
-const DESCRIPTION =
-  "Newspaper and online coverage of journalist and media entrepreneur Nisha Krishnan — features, interviews and press clippings.";
+import { MEDIA } from "@/lib/content/page-copy";
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata({ title: "Media Coverage & Press", description: DESCRIPTION, path: "/media" });
+  return pageMetadata({ path: "/media" });
 }
 
 /** Published press articles (CMS: Media & Press). */
@@ -21,7 +18,7 @@ export default async function MediaPage() {
       <Breadcrumbs items={[{ name: "Media Coverage & Press", path: "/media" }]} />
       <section className="section-y pb-0">
         <div className="container-site">
-          <PageIntro label="Media & Press" title={TITLE} intro="Stories, features, and moments captured across the media." />
+          <PageIntro label="Media & Press" title={MEDIA.heading} intro={MEDIA.intro} />
         </div>
       </section>
       <section className="section-y">

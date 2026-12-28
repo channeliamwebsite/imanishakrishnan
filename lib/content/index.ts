@@ -46,6 +46,8 @@ import {
 } from "./schemas";
 import * as fallback from "./placeholder";
 import { profile as fallbackProfile } from "./profile";
+import { ARTICLES, withArticleExtras } from "./articles";
+import { withAdvisoryLaunched } from "./page-copy";
 
 /**
  * Content repository. Pages only ever call these functions — they never touch Firestore
@@ -210,7 +212,7 @@ export async function getAbout(): Promise<AboutContent> {
 export async function getTimeline(): Promise<TimelineEntry[]> {
   "use cache";
   cacheTag(COLLECTIONS.timeline);
-  return settle(await loadList(COLLECTIONS.timeline, item(timelineItemSchema)), fallback.timeline);
+  return withAdvisoryLaunched(settle(await loadList(COLLECTIONS.timeline, item(timelineItemSchema)), fallback.timeline));
 }
 
 export async function getWork(): Promise<WorkItem[]> {
@@ -337,6 +339,14 @@ export async function getEditorialVideos(): Promise<VideoItem[]> {
 /* Insights (blog)                                                     */
 /* ------------------------------------------------------------------ */
 
+/** CMS articles plus the ones kept in code (./articles); the CMS wins when both have a slug. */
+function withSiteArticles(cms: Insight[]): Insight[] {
+  const slugs = new Set(cms.map((a) => a.slug));
+  return [...cms.map(withArticleExtras), ...ARTICLES.filter((a) => !slugs.has(a.slug))].sort((a, b) =>
+    b.publishedAt.slice(0, 10).localeCompare(a.publishedAt.slice(0, 10)),
+  );
+}
+
 /**
  * Every published article, newest first. The query filters on `published == true` (required by
  * firestore.rules, which hide unpublished articles) and sorts in code — no composite index.
@@ -356,7 +366,7 @@ export async function getInsights(): Promise<Insight[]> {
     console.error(error instanceof Error ? error.message : error, "— no articles shown.");
     loaded = { data: null, failed: true };
   }
-  return settle(loaded, fallback.insights);
+  return withSiteArticles(settle(loaded, fallback.insights));
 }
 
 export async function getLatestInsights(count = 3): Promise<Insight[]> {
@@ -379,7 +389,8 @@ export async function getInsightBySlug(slug: string): Promise<Insight | null> {
     console.error(error instanceof Error ? error.message : error, "— article not shown.");
     loaded = { data: null, failed: true };
   }
-  return settle(loaded, null);
+  const article = settle(loaded, null);
+  return article ? withArticleExtras(article) : (ARTICLES.find((a) => a.slug === slug) ?? null);
 }
 
 export async function getHomeContent(): Promise<HomeContent> {
