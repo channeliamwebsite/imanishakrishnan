@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { HeroContent, Insight, MediaAsset, SocialLink, VideoItem } from "@/types/content";
 import { getSiteSettings } from "@/lib/content";
+import { PAGE_SEO } from "@/lib/content/page-copy";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { youTubeThumbnail } from "@/lib/youtube";
 
@@ -21,12 +22,13 @@ export async function getSiteUrl(): Promise<string> {
 /**
  * Page metadata. Next.js replaces (does not merge) the root openGraph object, so every page sets
  * the full set here — with the page's own image, else the default share image from the CMS.
- * `path` is the canonical path; `absoluteTitle` skips the "| Nisha Krishnan" template.
+ * Pages listed in PAGE_SEO (lib/content/page-copy.ts) use its title and description instead of the
+ * ones passed in. `path` is the canonical path; `absoluteTitle` skips the "| Nisha Krishnan" template.
  */
 export async function pageMetadata({
   title,
-  absoluteTitle,
-  description,
+  absoluteTitle: givenTitle,
+  description: givenDescription,
   path,
   image,
   type = "website",
@@ -41,6 +43,8 @@ export async function pageMetadata({
   openGraph?: Record<string, unknown>;
 }): Promise<Metadata> {
   const { seo } = await getSiteSettings();
+  const absoluteTitle = PAGE_SEO[path]?.title ?? givenTitle;
+  const description = PAGE_SEO[path]?.description ?? givenDescription;
   const share = image?.url ? image : seo.ogImage?.url ? seo.ogImage : undefined;
   const fullTitle = absoluteTitle ?? (title ? seo.titleTemplate.replace("%s", title) : seo.title);
   const images = share ? [{ url: share.url, alt: share.alt ?? fullTitle }] : undefined;
@@ -59,6 +63,29 @@ export async function pageMetadata({
 /* ------------------------------------------------------------------ */
 
 const personRef = (siteUrl: string) => ({ "@id": `${siteUrl}/#person` });
+
+/** The site's Person entity with its name, for pages where the full entity (homepage) isn't present. */
+const personNamed = (siteUrl: string) => ({ "@type": "Person", ...personRef(siteUrl), name: PERSON_NAME, url: siteUrl });
+
+/** The same organisation (same @id) wherever it is described. */
+const channeliamEntity = (siteUrl: string) => ({
+  "@type": "Organization",
+  "@id": `${siteUrl}/#channeliam`,
+  name: CHANNELIAM.name,
+  url: CHANNELIAM.url,
+  founder: personNamed(siteUrl),
+});
+
+/** /work/channeliam: the organisation the page is about. */
+export const channeliamLd = (siteUrl: string) => ({ "@context": "https://schema.org", ...channeliamEntity(siteUrl) });
+
+/** /about: a profile page about the site's Person entity. */
+export const profilePageLd = (siteUrl: string, image?: string) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${siteUrl}/about`,
+  mainEntity: { ...personNamed(siteUrl), description: PAGE_SEO["/about"].description, image: image || undefined, worksFor: { "@id": `${siteUrl}/#channeliam` } },
+});
 
 /** Homepage graph: WebSite, Person (with verified profiles) and the Channeliam organisation. */
 export function siteGraph({
@@ -95,13 +122,7 @@ export function siteGraph({
         worksFor: { "@id": `${siteUrl}/#channeliam` },
         sameAs: sameAs.length ? sameAs : undefined,
       },
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#channeliam`,
-        name: CHANNELIAM.name,
-        url: CHANNELIAM.url,
-        founder: personRef(siteUrl),
-      },
+      channeliamEntity(siteUrl),
     ],
   };
 }
@@ -130,7 +151,7 @@ export function articleLd(siteUrl: string, article: Insight) {
     "@id": `${url}#article`,
     mainEntityOfPage: url,
     url,
-    headline: (article.seo?.title || article.title).slice(0, 110),
+    headline: article.title.slice(0, 110),
     description: article.seo?.description || article.excerpt || undefined,
     image: image || undefined,
     datePublished: article.publishedAt,
@@ -139,8 +160,8 @@ export function articleLd(siteUrl: string, article: Insight) {
     author:
       article.author && article.author.trim().toLowerCase() !== PERSON_NAME.toLowerCase()
         ? { "@type": "Person", name: article.author }
-        : personRef(siteUrl),
-    publisher: personRef(siteUrl),
+        : personNamed(siteUrl),
+    publisher: personNamed(siteUrl),
     articleSection: article.category || undefined,
     keywords: article.tags?.length ? article.tags.join(", ") : undefined,
   };

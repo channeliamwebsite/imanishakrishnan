@@ -85,16 +85,22 @@ export function Hero({ content }: { content: HeroContent }) {
             {lines.map((line, i) => (
               <span key={i} className="animate-rise type-display block [animation-delay:160ms]">
                 {line}
+                {/* Read as "Nisha Krishnan", not one word, by search engines and screen readers. */}
+                {i < lines.length - 1 && " "}
               </span>
             ))}
+            {/* 2 · Professional identity — part of the heading; without one, the designation and roles below. */}
+            {identity && (
+              <>
+                <span className="sr-only">: </span>
+                <span className="animate-rise mt-5 block font-sans text-[clamp(0.8125rem,1vw,0.9375rem)] font-semibold uppercase leading-normal tracking-[0.08em] text-foreground/85 [animation-delay:260ms]">
+                  {identity}
+                </span>
+              </>
+            )}
           </h1>
 
-          {/* 2 · Professional identity — the CMS line; without one, the designation and roles. */}
-          {identity ? (
-            <p className="animate-rise mt-5 font-sans text-[clamp(0.8125rem,1vw,0.9375rem)] font-semibold uppercase tracking-[0.08em] text-foreground/85 [animation-delay:260ms]">
-              {identity}
-            </p>
-          ) : (
+          {!identity && (
             // Same clipped-separator technique as the eyebrow: no line starts or ends with "·".
             <div className="animate-rise mt-5 overflow-hidden [animation-delay:260ms]">
               <p className="-ml-6 flex flex-wrap items-center gap-y-2 font-sans text-[clamp(0.875rem,1.05vw,1rem)] font-semibold uppercase tracking-[0.08em] text-foreground/85">
@@ -127,13 +133,13 @@ export function Hero({ content }: { content: HeroContent }) {
           </p>
 
           <div className="animate-rise mt-8 flex flex-wrap items-center gap-4 [animation-delay:460ms]">
-            <Button href={primaryCta.link} {...cta("hero_primary", "hero")}>
+            <Button href={primaryCta.link} {...cta("book_appointment", "hero")}>
               {primaryCta.label}
             </Button>
             {/* CMS: Homepage → Hero → Second button (e.g. Business Advisory). A plain link beside the
                 main button, same height; shown only when a link is set — no placeholder link. */}
             {secondaryCta?.url && (
-              <Button {...secondaryLinkProps(secondaryCta.url)} variant="outline" icon="arrow" {...cta("hero_secondary", "hero")}>
+              <Button {...secondaryLinkProps(secondaryCta.url)} variant="outline" icon="arrow" {...cta("business_advisory", "hero")}>
                 {secondaryCta.label}
               </Button>
             )}

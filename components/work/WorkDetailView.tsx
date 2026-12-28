@@ -3,10 +3,13 @@ import type { WorkDetailContent } from "@/lib/content";
 import { SECTION_IDS, sectionHref } from "@/lib/sections";
 import { isCloudinaryUrl } from "@/lib/cloudinary/url";
 import { cn } from "@/lib/cn";
+import { cta } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { MediaImage } from "@/components/ui/Image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CopyButton, CopySections } from "@/components/page/CopySections";
+import { WORK_COPY, biographyWithAdvisoryLaunched } from "@/lib/content/page-copy";
 import { WorkGallery } from "./WorkGallery";
 
 /** External destinations open in a new tab, safely. */
@@ -16,11 +19,19 @@ const linkProps = (href: string) =>
 /**
  * Detail page of a Selected Work item (/work/{slug}). Same editorial system as /about: page
  * header with the burgundy rule, section rules, SectionHeading, figure typography for numbers.
- * Every block renders only when its content exists.
+ * Every block renders only when its content exists. Pages in WORK_COPY (lib/content/page-copy.ts) take
+ * their heading, introduction and extra sections from there; images, figures and milestones stay in the CMS.
  */
 export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetailContent) {
   const { detail } = item;
-  const title = detail?.title ?? item.title;
+  const slug = item.slug ?? item.id;
+  const page = WORK_COPY[slug];
+  const location = `work_${slug.replace(/-/g, "_")}`;
+  const title = page?.title ?? detail?.title ?? item.title;
+  // Not repeated when the closing section already links to the same address.
+  const bare = (href: string) => href.replace(/\/+$/, "");
+  const closingLinks = (page?.closing ?? []).flatMap((s) => s.links ?? []).map((l) => bare(l.href));
+  const siteLink = detail?.cta && !closingLinks.includes(bare(detail.cta.href)) ? detail.cta : undefined;
   const eyebrow = [item.category, item.tagline].filter(Boolean).join(" · ");
   const gallery = (item.gallery ?? []).filter((m) => isCloudinaryUrl(m.url));
   const cover = item.coverImage && isCloudinaryUrl(item.coverImage.url) ? item.coverImage : undefined;
@@ -32,13 +43,18 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
       {/* Hero */}
       <section className="section-y pb-0">
         <div className="container-site">
-          <Reveal>
+          <div className="animate-rise">
             {eyebrow && <p className="type-label text-rose">{eyebrow}</p>}
             <h1 className="type-h1 mt-4 text-foreground">{title}</h1>
             <span aria-hidden className="mt-6 block h-0.5 w-16 bg-burgundy" />
-            <p className="type-lead mt-6 max-w-[48rem] text-foreground/85">{detail?.intro ?? item.description}</p>
+            <p className="type-lead mt-6 max-w-[48rem] text-foreground/85">{page?.intro ?? detail?.intro ?? item.description}</p>
             {meta && <p className="type-meta mt-4 text-muted">{meta}</p>}
-          </Reveal>
+            {page?.action && (
+              <div className="mt-8">
+                <CopyButton link={page.action} location={`${location}_hero`} />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -66,8 +82,10 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
         </div>
       </section>
 
+      {page?.lead && <CopySections sections={page.lead} location={location} />}
+
       {/* About */}
-      {detail?.paragraphs && (
+      {!page?.rewrite && detail?.paragraphs && (
         <section className="pb-section">
           <div className="container-site">
             <div className="section-rule">
@@ -75,7 +93,7 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
                 <SectionHeading label={copy.aboutLabel} title={detail.aboutHeading ?? title} />
               </Reveal>
               <div className="prose-editorial type-body max-w-[46rem] text-foreground/80">
-                {detail.paragraphs.map((p, i) => (
+                {biographyWithAdvisoryLaunched(detail.paragraphs).map((p, i) => (
                   <Reveal key={i} delay={Math.min(i, 3) * 0.05}>
                     <p>{p}</p>
                   </Reveal>
@@ -119,7 +137,7 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
       )}
 
       {/* The work — the referenced area of expertise */}
-      {expertise && (
+      {!page?.rewrite && expertise && (
         <section className="pb-section">
           <div className="container-site">
             <div className="section-rule">
@@ -148,7 +166,7 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
       )}
 
       {/* Journey & impact — the same timeline entries as the homepage and /about */}
-      {milestones.length > 0 && (
+      {!page?.hideMilestones && milestones.length > 0 && (
         <section className="pb-section">
           <div className="container-site">
             <div className="section-rule">
@@ -208,14 +226,16 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
         </section>
       )}
 
+      {page?.closing && <CopySections sections={page.closing} location={location} />}
+
       {/* Call to action — the external site opens only from here */}
       <section className="pb-section">
         <div className="container-site">
           <div className="section-rule">
             <Reveal className="flex flex-wrap items-center gap-6">
-              {detail?.cta && (
-                <Button href={detail.cta.href} {...linkProps(detail.cta.href)}>
-                  {detail.cta.label}
+              {siteLink && (
+                <Button href={siteLink.href} variant={page?.closing ? "text" : "primary"} {...linkProps(siteLink.href)} {...cta(location, "work_detail")}>
+                  {siteLink.label}
                 </Button>
               )}
               <Button href={backHref} variant="text" icon="none">

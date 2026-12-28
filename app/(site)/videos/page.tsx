@@ -5,11 +5,11 @@ import { VideoGallery } from "@/components/video/VideoGallery";
 import { getSiteUrl, pageMetadata, videoListLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-
-const DESCRIPTION = "Conversations, ideas, and moments worth sharing — talks, interviews and panel discussions featuring Nisha Krishnan.";
+import { CopySections } from "@/components/page/CopySections";
+import { VIDEOS_CLOSING } from "@/lib/content/page-copy";
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata({ title: "Videos — Talks, Interviews & Panel Discussions", description: DESCRIPTION, path: "/videos" });
+  return pageMetadata({ path: "/videos" });
 }
 
 /** Published YouTube videos (CMS: Video Gallery). Players load only when a video is played. */
@@ -26,9 +26,10 @@ export default async function VideosPage() {
       </section>
       <section className="section-y">
         <div className="container-site">
-          <VideoGallery videos={videos} />
+          <VideoGallery videos={videos} showDescriptions />
         </div>
       </section>
+      <CopySections sections={[VIDEOS_CLOSING]} location="videos" />
     </>
   );
 }

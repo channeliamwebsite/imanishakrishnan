@@ -25,8 +25,27 @@ query strings).
 | `contact_form_success` | **Only** after the server confirmed the enquiry was saved (not for spam-trap or email-only outcomes); once per page view | `form_name`, `enquiry_category` |
 
 `cta_name` values: `connect` (header / mobile_menu / footer_cta), `send_enquiry`, `email`,
-`social_linkedin|facebook|x|instagram|youtube`, `hero_primary`, `hero_secondary`, `media_view_all`,
-`awards_view_all`, `ecosystem_explore`, `work_learn_more`, `article_open`.
+`social_linkedin|facebook|x|instagram|youtube`, `media_view_all`,
+`awards_view_all`, `ecosystem_explore`, `work_learn_more`, `article_open`, `insights_view_all`, and `work_{slug}` for the button on a work
+detail page (e.g. `work_she_power`, `work_strategic_business_advisory`).
+
+Enquiry and page CTAs (`lib/content/page-copy.ts`):
+
+| `cta_name` | Button | Goes to |
+|---|---|---|
+| `book_appointment` | Book an Appointment (home, advisory, testimonials) | booking page if set, otherwise `/connect?topic=advisory` |
+| `advisory_enquiry` | Send an Advisory Enquiry | `/connect?topic=advisory` |
+| `book_speaker`, `speaking_enquiry` | Book Nisha to Speak, Send a Speaking Enquiry | `/connect?topic=speaking` |
+| `join_she_power` | Join She Power | `/connect?topic=ecosystem` |
+| `collaborate`, `contact_nisha` | Start a Conversation, Contact Nisha | `/connect?topic=ecosystem` |
+| `business_advisory`, `speaking`, `she_power`, `channeliam`, `startup_studio`, `visit_channeliam` | links between pages | the page |
+
+`hero_primary` and `hero_secondary` are now `book_appointment` and `business_advisory` with `cta_location` = `hero`:
+update any GTM trigger or GA4 report that filters on the old names.
+
+After a successful enquiry the visitor is sent to `/connect/thank-you`. **Do not** add a second
+conversion on that page view: `contact_form_success` already records it.
+To report enquiries by type, filter `generate_lead` by `enquiry_category` (`speaking`, `advisory`, …).
 
 Left to **GA4 Enhanced Measurement** (no custom code, avoids duplicates): page views including
 client-side navigation, scrolls, outbound clicks, file downloads, site search.

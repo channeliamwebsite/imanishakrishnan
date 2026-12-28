@@ -16,6 +16,7 @@ type FooterProps = {
 /** The main pages, for the Explore column. */
 const EXPLORE = [
   { label: "About", href: "/about" },
+  { label: "Speaking", href: "/speaking" },
   { label: "Awards & Recognition", href: "/awards" },
   { label: "Media & Press", href: "/media" },
   { label: "Videos", href: "/videos" },

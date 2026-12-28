@@ -29,12 +29,14 @@ const nextConfig: NextConfig = {
   // The admin may not be framed by any site; the preview viewport only by the admin itself.
   // Neither is ever indexed.
   async redirects() {
-    return SECONDARY_HOSTS.map((host) => ({
+    const hosts = SECONDARY_HOSTS.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: `${PRIMARY_SITE_URL}/:path*`,
       permanent: true,
     }));
+    // The article list lives on /editorial-insights; article addresses (/insights/{slug}) are unchanged.
+    return [...hosts, { source: "/insights", destination: "/editorial-insights", permanent: true }];
   },
   async headers() {
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };

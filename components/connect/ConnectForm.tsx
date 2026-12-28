@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { ArrowRight, Check, Mail } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { ENQUIRY_CATEGORIES, ENQUIRY_CONTACT_EMAIL, enquirySchema, fieldErrorsFrom, type Enquiry, type EnquiryCategory } from "@/lib/enquiries";
+import { ENQUIRY_CATEGORIES, ENQUIRY_CATEGORY_VALUES, ENQUIRY_CONTACT_EMAIL, enquirySchema, fieldErrorsFrom, type Enquiry, type EnquiryCategory } from "@/lib/enquiries";
 import { submitEnquiry } from "@/app/(site)/connect/actions";
 import { Reveal } from "@/components/ui/Reveal";
 import { track } from "@/lib/analytics";
@@ -12,6 +13,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Fields = { name: string; email: string; organisation: string; phone: string; profileUrl: string; message: string };
 type FieldErrors = Partial<Record<keyof Enquiry, string>>;
+
+const EMPTY: Fields = { name: "", email: "", organisation: "", phone: "", profileUrl: "", message: "" };
 
 const num = (n: number) => String(n).padStart(2, "0");
 
@@ -28,8 +31,9 @@ const num = (n: number) => String(n).padStart(2, "0");
 /** Order in which fields appear — the first invalid one receives focus. */
 const FIELD_ORDER = ["name", "email", "organisation", "phone", "profileUrl", "category", "message", "consent"] as const;
 export function ConnectForm() {
+  const router = useRouter();
   const [category, setCategory] = useState<EnquiryCategory | "">("");
-  const [fields, setFields] = useState<Fields>({ name: "", email: "", organisation: "", phone: "", profileUrl: "", message: "" });
+  const [fields, setFields] = useState<Fields>(EMPTY);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -46,6 +50,7 @@ export function ConnectForm() {
   const started = useRef(false);
   /** contact_form_success is sent at most once per page view. */
   const leadTracked = useRef(false);
+  const completed = useRef(false);
   const id = useId();
 
   /** First interaction with the form — once per page view. */
@@ -63,8 +68,24 @@ export function ConnectForm() {
     el?.focus();
   };
 
+  // Runs each time the page is shown: Next.js keeps a visited page and its state in memory.
   useEffect(() => {
     startedAt.current = Date.now();
+    // Links such as "Book Nisha to Speak" arrive with the topic chosen: /connect?topic=speaking.
+    const topic = ENQUIRY_CATEGORY_VALUES.find((c) => c === new URLSearchParams(window.location.search).get("topic"));
+    const timer = topic ? window.setTimeout(() => setCategory(topic), 0) : undefined;
+    return () => {
+      window.clearTimeout(timer);
+      if (!completed.current) return;
+      // A sent enquiry is finished: coming back shows an empty form, not the old confirmation.
+      completed.current = false;
+      leadTracked.current = false;
+      started.current = false;
+      setSent(false);
+      setFields(EMPTY);
+      setConsent(false);
+      setCategory("");
+    };
   }, []);
 
   // The form (and its focused button) is replaced by the confirmation — move focus there so it is announced.
@@ -110,10 +131,13 @@ export function ConnectForm() {
         const result = await submitEnquiry({ ...payload, website: honeypot.current?.value, startedAt: startedAt.current });
         if (result.ok) {
           setSent(true);
+          completed.current = true;
           if (result.lead && !leadTracked.current) {
             leadTracked.current = true;
             track("contact_form_success", { form_name: "connect", enquiry_category: category });
           }
+          // The inline confirmation stays visible until the thank-you page has loaded.
+          router.push("/connect/thank-you");
         } else {
           // Entered values are kept so the visitor can correct and resend.
           setErrors(result.fieldErrors ?? {});
@@ -135,9 +159,9 @@ export function ConnectForm() {
       {/* ── What would you like to connect about? ── */}
       <section id="topics" className="pb-section">
         <div className="container-site section-rule">
-          <Reveal>
+          <div className="animate-rise">
             <SectionHeading label="Enquiries" title="What Would You Like to Connect About?" />
-          </Reveal>
+          </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ENQUIRY_CATEGORIES.map((c, i) => {
               const selected = category === c.value;
@@ -173,7 +197,7 @@ export function ConnectForm() {
           </ul>
           <p className="type-small mt-6 text-muted">
             Strategic business advisory is offered through{" "}
-            <Link href="/work/strategic-business-advisory" className="text-burgundy underline-offset-4 hover:underline">
+            <Link href="/work/strategic-business-advisory" className="text-burgundy underline underline-offset-4">
               Channeliam Strategic Business Advisory
             </Link>
             .

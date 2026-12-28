@@ -4,15 +4,14 @@ import { getAbout } from "@/lib/content";
 import { isCloudinaryUrl } from "@/lib/cloudinary/url";
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/cn";
 import { ConnectForm } from "@/components/connect/ConnectForm";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-
-const TITLE = "Connect with Nisha Krishnan";
-const DESCRIPTION =
-  "Start a conversation with Nisha Krishnan about business growth, digital media and storytelling, ecosystem collaborations, speaking and events, or media and press.";
+import { CopySections } from "@/components/page/CopySections";
+import { BOOK_A_TIME, CONNECT } from "@/lib/content/page-copy";
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata({ absoluteTitle: TITLE, description: DESCRIPTION, path: "/connect" });
+  return pageMetadata({ path: "/connect" });
 }
 
 /** Same soft fade as the /about portrait: mostly at the bottom, gently at the sides. */
@@ -34,16 +33,15 @@ export default async function ConnectPage() {
       {/* ── Hero ── */}
       <section className="section-y">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className={hasPortrait ? "lg:col-span-7" : "lg:col-span-9"}>
+          <div className={cn("animate-rise", hasPortrait ? "lg:col-span-7" : "lg:col-span-9")}>
             <p className="type-label flex items-center gap-4 text-rose">
               Let&rsquo;s Connect
               <span aria-hidden className="block h-px w-12 bg-rose/50" />
             </p>
-            <h1 className="type-h1 mt-5 text-foreground">Good Conversations Can Create Meaningful Change.</h1>
+            <h1 className="type-h1 mt-5 text-foreground">{CONNECT.heading}</h1>
             <span aria-hidden className="mt-6 block h-0.5 w-16 bg-burgundy" />
             <p className="type-lead mt-6 max-w-[40rem] text-foreground/85">
-              Whether you&rsquo;re exploring business growth, digital media, strategic advisory, or an opportunity to
-              collaborate, let&rsquo;s start a conversation.
+              {CONNECT.intro}
             </p>
             <p className="type-body mt-4 max-w-[36rem] text-muted">
               Tell us a little about what brings you here, and we&rsquo;ll help direct your enquiry appropriately.
@@ -55,7 +53,7 @@ export default async function ConnectPage() {
               Choose a topic
               <span aria-hidden className="block h-px w-8 bg-current transition-all duration-300 group-hover:w-12" />
             </a>
-          </Reveal>
+          </div>
           {hasPortrait && (
             <Reveal delay={0.1} className="lg:col-span-5">
               <figure
@@ -76,6 +74,8 @@ export default async function ConnectPage() {
           )}
         </div>
       </section>
+
+      {BOOK_A_TIME && <CopySections sections={[BOOK_A_TIME]} location="connect" />}
 
       <ConnectForm />
     </>

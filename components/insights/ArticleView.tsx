@@ -1,6 +1,9 @@
 import type { Insight } from "@/types/content";
 import { MediaImage } from "@/components/ui/Image";
-import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { articleCategories } from "@/lib/insights";
+import { ArticleCard } from "./ArticleCard";
 
 // "APR 12, 2026" — uppercase comes from the type-meta token (same format as the Insights cards).
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -9,12 +12,12 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "nume
  * A blog article. `html` must already be sanitised (lib/content/html.ts). Rendered by
  * app/(site)/insights/[slug]/page.tsx and by the admin preview.
  */
-export function ArticleView({ article, html }: { article: Insight; html: string }) {
-  const categories = [article.category, ...(article.categories ?? [])].filter(Boolean);
+export function ArticleView({ article, html, related = [] }: { article: Insight; html: string; related?: Insight[] }) {
+  const categories = articleCategories(article);
   return (
     <article className="section-y">
       <div className="container-site">
-        <Reveal className="max-w-[46rem]">
+        <div className="animate-rise">
           {categories.length > 0 && <p className="type-label text-rose">{categories.join(" · ")}</p>}
           <h1 className="type-h1 mt-4 text-foreground">{article.title}</h1>
           <p className="type-meta mt-5 flex flex-wrap items-center gap-x-2 text-subtle">
@@ -27,7 +30,7 @@ export function ArticleView({ article, html }: { article: Insight; html: string 
             )}
           </p>
           {article.excerpt && <p className="type-lead mt-6 text-foreground/85">{article.excerpt}</p>}
-        </Reveal>
+        </div>
 
         {article.coverImage?.url && (
           <MediaImage media={article.coverImage} ratio="13/5" sizes="(min-width: 1360px) 1280px, 100vw" preload className="mt-10" />
@@ -44,6 +47,26 @@ export function ArticleView({ article, html }: { article: Insight; html: string 
               </li>
             ))}
           </ul>
+        )}
+
+        {related.length > 0 && (
+          <aside aria-label="Related articles" className="mt-section border-t hairline pt-12">
+            <SectionHeading
+              title="Related Articles"
+              aside={
+                <Button href="/editorial-insights" variant="text">
+                  All Editorial Insights
+                </Button>
+              }
+            />
+            <ul className="grid gap-card md:grid-cols-2 lg:grid-cols-3">
+              {related.map((post) => (
+                <li key={post.id}>
+                  <ArticleCard post={post} location="related_articles" />
+                </li>
+              ))}
+            </ul>
+          </aside>
         )}
       </div>
     </article>

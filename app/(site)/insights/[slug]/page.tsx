@@ -4,6 +4,7 @@ import { getInsightBySlug, getInsights } from "@/lib/content";
 import { sanitizeArticleHtml } from "@/lib/content/html";
 import { ArticleView } from "@/components/insights/ArticleView";
 import { articleLd, getSiteUrl, pageMetadata } from "@/lib/seo";
+import { relatedArticles } from "@/lib/insights";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
@@ -41,17 +42,17 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
 export default async function ArticlePage({ params }: PageProps<"/insights/[slug]">) {
   const article = await getInsightBySlug((await params).slug);
   if (!article) notFound();
-  const siteUrl = await getSiteUrl();
+  const [siteUrl, articles] = await Promise.all([getSiteUrl(), getInsights()]);
   return (
     <>
       <JsonLd data={articleLd(siteUrl, article)} />
       <Breadcrumbs
         items={[
-          { name: "Insights", path: "/insights" },
+          { name: "Editorial Insights", path: "/editorial-insights" },
           { name: article.title, path: `/insights/${article.slug}` },
         ]}
       />
-      <ArticleView article={article} html={sanitizeArticleHtml(article.body)} />
+      <ArticleView article={article} html={sanitizeArticleHtml(article.body)} related={relatedArticles(article, articles)} />
     </>
   );
 }

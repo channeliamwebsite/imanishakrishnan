@@ -424,7 +424,7 @@ export const INSIGHTS_COPY_FIELDS: FieldDef[] = [
   { kind: "text", key: "label", label: "Section label" },
   { kind: "text", key: "heading", label: "Heading", required: true },
   { kind: "textarea", key: "intro", label: "Introduction", rows: 2 },
-  { kind: "link", key: "cta", label: "Link to all articles (optional)", optional: true, help: "e.g. /insights" },
+  { kind: "link", key: "cta", label: "Link to all articles (optional)", optional: true, help: "e.g. /editorial-insights" },
   { kind: "text", key: "emptyText", label: "Text when no article is published" },
 ];
 

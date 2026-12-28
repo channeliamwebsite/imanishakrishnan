@@ -6,19 +6,18 @@ import { Reveal } from "@/components/ui/Reveal";
 import { AwardsShowcase } from "@/components/awards/AwardsShowcase";
 import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { AWARDS } from "@/lib/content/page-copy";
 
 const TITLE = "Awards & Recognition";
-const DESCRIPTION =
-  "Awards and honours received by journalist Nisha Krishnan, including the Laadli Media Award, the Kerala State Media Award and the Dr. B. R. Ambedkar Award.";
 
 export function generateMetadata(): Promise<Metadata> {
-  return pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/awards" });
+  return pageMetadata({ path: "/awards" });
 }
 
 /**
  * Awards & Recognition: a visual showcase of the award images from the /about Recognition gallery
- * (about/main → profile.achievements.gallery, managed in Admin → Awards). The written list of
- * awards lives on /about, so it is not repeated here.
+ * (about/main → profile.achievements.gallery, managed in Admin → Awards). Below it, the written
+ * list: each award with what it recognised (profile.achievements.groups).
  */
 export default async function AwardsPage() {
   const about = await getAbout();
@@ -31,25 +30,24 @@ export default async function AwardsPage() {
       {/* ── Hero ── */}
       <section className="section-y pb-12 lg:pb-16">
         <div className="container-site">
-          <Reveal>
+          <div className="animate-rise">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
               <div className="lg:col-span-7">
                 <p className="type-label flex items-center gap-4 text-rose">
                   Recognition
                   <span aria-hidden className="block h-px w-12 bg-rose/50" />
                 </p>
-                <h1 className="type-h1 mt-5 text-foreground">{TITLE}</h1>
+                <h1 className="type-h1 mt-5 text-foreground">{AWARDS.heading}</h1>
               </div>
               <div className="lg:col-span-5 lg:pb-2">
                 <span aria-hidden className="block h-0.5 w-16 bg-burgundy" />
                 <p className="type-lead mt-6 text-foreground/80">
-                  Awards, certificates and moments of recognition from Nisha Krishnan&rsquo;s work in journalism, media
-                  and entrepreneurship.
+                  {AWARDS.intro}
                 </p>
                 {achievements.tagline && <p className="type-meta mt-4 text-muted">{achievements.tagline}</p>}
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -64,6 +62,24 @@ export default async function AwardsPage() {
         </div>
       </section>
 
+      {/* ── The written list ── */}
+      {achievements.groups.map((group) => (
+        <section key={group.heading} className="pb-section">
+          <div className="container-site section-rule">
+            <p className="type-caps text-rose">{group.heading}</p>
+            <ul className="mt-8 grid gap-x-grid gap-y-10 md:grid-cols-2">
+              {group.items.map((a) => (
+                <li key={a.title} className="border-t hairline pt-5">
+                  <Reveal>
+                    <h2 className="type-h4 text-foreground">{a.title}</h2>
+                    {a.description && <p className="type-body mt-2 max-w-[36rem] text-foreground/75">{a.description}</p>}
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
     </>
   );
 }
