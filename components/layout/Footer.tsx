@@ -21,6 +21,7 @@ const EXPLORE = [
   { label: "Media & Press", href: "/media" },
   { label: "Videos", href: "/videos" },
   { label: "Editorial Insights", href: "/editorial-insights" },
+  { label: "Blog", href: "/blog" },
   { label: "Ecosystem Enabler", href: "/ecosystem-enabler" },
 ];
 

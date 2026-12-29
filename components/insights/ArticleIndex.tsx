@@ -6,7 +6,7 @@ import { FilterBar } from "@/components/video/VideoPlayer";
 import { ArticleCard } from "./ArticleCard";
 
 /**
- * Every published article (/editorial-insights), grouped by its main category so each appears once,
+ * Every published article (/blog), grouped by its main category so each appears once,
  * with a filter that shows one group. All cards are in the HTML.
  */
 export function ArticleIndex({ articles }: { articles: Insight[] }) {
@@ -39,7 +39,7 @@ export function ArticleIndex({ articles }: { articles: Insight[] }) {
                 .filter((a) => a.category === c)
                 .map((post) => (
                   <li key={post.id}>
-                    <ArticleCard post={post} location="editorial_insights" headingAs="h4" />
+                    <ArticleCard post={post} location="blog" headingAs="h4" />
                   </li>
                 ))}
             </ul>

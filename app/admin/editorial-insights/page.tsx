@@ -9,7 +9,7 @@ export default function EditorialInsightsAdminPage() {
     <div className="space-y-4">
       <AdminPageHeader
         title="Editorial Insights"
-        description="YouTube editorials, commentary and interviews shown on /editorial-insights. Paste the YouTube link — videos are never uploaded. The first featured video is shown large."
+        description="YouTube editorials, commentary and interviews shown on /editorial-insights; the newest three also appear on the homepage. Paste the YouTube link — videos are never uploaded. The first featured video is shown large."
       />
       <SectionEditor
         section="editorialVideos"

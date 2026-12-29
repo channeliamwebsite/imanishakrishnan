@@ -35,8 +35,8 @@ const nextConfig: NextConfig = {
       destination: `${PRIMARY_SITE_URL}/:path*`,
       permanent: true,
     }));
-    // The article list lives on /editorial-insights; article addresses (/insights/{slug}) are unchanged.
-    return [...hosts, { source: "/insights", destination: "/editorial-insights", permanent: true }];
+    // The article list lives on /blog; article addresses (/insights/{slug}) are unchanged.
+    return [...hosts, { source: "/insights", destination: "/blog", permanent: true }];
   },
   async headers() {
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };

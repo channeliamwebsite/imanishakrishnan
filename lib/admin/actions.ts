@@ -48,7 +48,7 @@ export async function refreshPublishedContent(idToken: string, tags: string[]): 
     // Article pages rendered on demand keep their own route cache (page and head); refresh them too,
     // so a newly published, edited or removed article is correct on the very next request.
     if (tags.includes(COLLECTIONS.insights)) {
-      revalidatePath("/editorial-insights");
+      revalidatePath("/blog");
       revalidatePath("/insights/[slug]", "page");
     }
     return { ok: true };
