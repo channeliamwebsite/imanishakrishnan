@@ -13,7 +13,7 @@ const tones = {
   inverse: "text-white/70",
 };
 
-/** Small uppercase eyebrow, e.g. "ABOUT NISHA", "INITIATIVES". */
+/** Small eyebrow above a heading (shown in small capitals), e.g. "About Nisha", "Initiatives". */
 export function SectionLabel({ children, tone = "accent", className }: SectionLabelProps) {
   return <p className={cn("type-label", tones[tone], className)}>{children}</p>;
 }

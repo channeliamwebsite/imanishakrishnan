@@ -18,7 +18,7 @@ export async function Breadcrumbs({ items }: { items: Crumb[] }) {
       <JsonLd data={breadcrumbLd(siteUrl, items)} />
       <div className="container-site pt-6 sm:pt-8">
         <nav aria-label="Breadcrumb">
-          <ol className="type-meta flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-muted">
+          <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] font-medium text-muted">
             {trail.map((crumb, i) => {
               const current = i === trail.length - 1;
               return (

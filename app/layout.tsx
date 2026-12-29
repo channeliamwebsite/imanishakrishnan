@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-import { cormorant, crimson, montserrat, oswald } from "./fonts";
+import { inter, manrope, playfair } from "./fonts";
 import { getSiteSettings } from "@/lib/content";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { GoogleTagManagerNoScript } from "@/components/analytics/GoogleTagManager";
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 /** Document shell shared by the public site (app/(site)) and the admin (app/admin). */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${crimson.variable} ${montserrat.variable} ${oswald.variable} h-full antialiased`}>
+    <html lang="en" className={`${manrope.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {/* Google Tag Manager (noscript) — first in <body>. The loader itself is in app/(site)/layout.tsx. */}
         <GoogleTagManagerNoScript />

@@ -33,7 +33,7 @@ export function SectionHeading({
   const introNode = intro && (
     <p
       className={cn(
-        "type-small max-w-[29rem]",
+        "type-small max-w-[32rem]",
         inverse ? "text-white/70" : "text-muted",
       )}
     >
@@ -48,7 +48,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-4">
         {label && <SectionLabel tone={inverse ? "inverse" : "accent"}>{label}</SectionLabel>}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-8">
           <Tag
@@ -64,7 +64,7 @@ export function SectionHeading({
           {rule === "after" && <span aria-hidden className="hidden h-px w-14 bg-rose/60 lg:block" />}
           {introPlacement === "inline" && introNode}
         </div>
-        {rule === "below" && <span aria-hidden className="mt-4 block h-0.5 w-14 bg-burgundy" />}
+        {rule === "below" && <span aria-hidden className="mt-2 block h-[3px] w-10 rounded-full bg-burgundy" />}
         {introPlacement === "below" && introNode}
       </div>
       {aside && <div className="flex shrink-0 items-center gap-6">{aside}</div>}

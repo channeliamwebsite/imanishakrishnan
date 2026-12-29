@@ -36,7 +36,7 @@ export function TestimonialsSection({ copy }: { copy: TestimonialsCopy }) {
             <div className="mt-10 flex justify-center">
               <Link
                 href={copy.cta.href}
-                className="type-button group inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                className="type-button group inline-flex h-12 items-center gap-3 rounded-ui border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
                 {copy.cta.label}
                 <ArrowRight

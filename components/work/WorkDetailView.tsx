@@ -7,6 +7,7 @@ import { cta } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
 import { MediaImage } from "@/components/ui/Image";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollTimeline } from "@/components/ui/ScrollTimeline";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CopyButton, CopySections } from "@/components/page/CopySections";
 import { WORK_COPY, biographyWithAdvisoryLaunched } from "@/lib/content/page-copy";
@@ -173,40 +174,30 @@ export function WorkDetailView({ item, expertise, milestones, copy }: WorkDetail
               <Reveal>
                 <SectionHeading title={copy.milestonesLabel} />
               </Reveal>
-              <ol className="relative max-w-[46rem]">
-                {milestones.map((entry, i) => {
+              <ScrollTimeline className="ml-[5px] max-w-[48rem]">
+                {milestones.map((entry) => {
                   const vision = entry.kind === "vision";
-                  const last = i === milestones.length - 1;
                   return (
-                    <li key={entry.id} className="relative pb-10 pl-9 last:pb-0">
-                      {!last && (
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "absolute bottom-0 left-0 top-[0.6rem] w-px",
-                            milestones[i + 1]?.kind === "vision" ? "border-l border-dashed border-rose/60" : "bg-burgundy/60",
-                          )}
-                        />
-                      )}
+                    <li key={entry.id} className="relative pb-10 pl-9 last:pb-0 md:pl-12">
                       <span
                         aria-hidden
                         className={cn(
-                          "absolute left-0 top-[0.45rem] size-[7px] -translate-x-[3px] rounded-full",
+                          "absolute -left-[5px] top-[0.55rem] size-[11px] rounded-full ring-4 ring-background",
                           vision ? "border border-rose bg-background" : "bg-burgundy",
                         )}
                       />
                       <Reveal y={10}>
-                        <p className={cn("type-figure text-[1.125rem] leading-tight", vision ? "text-rose" : "text-burgundy")}>
+                        <p className={cn("type-figure text-[1.5rem] leading-tight md:text-[1.75rem]", vision ? "text-rose" : "text-burgundy")}>
                           {entry.year}
                           {vision && <span className="type-label ml-3 align-middle text-rose">Vision</span>}
                         </p>
-                        <h3 className="type-h4 mt-1 text-foreground">{entry.title}</h3>
+                        <h3 className="type-h4 mt-2 text-foreground">{entry.title}</h3>
                         {entry.description && <p className="type-small mt-2 text-muted">{entry.description}</p>}
                       </Reveal>
                     </li>
                   );
                 })}
-              </ol>
+              </ScrollTimeline>
             </div>
           </div>
         </section>

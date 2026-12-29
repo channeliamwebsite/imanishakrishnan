@@ -8,7 +8,7 @@ type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
   primary: "bg-burgundy text-white hover:bg-foreground",
-  outline: "border border-foreground/80 text-foreground hover:bg-foreground hover:text-background",
+  outline: "border border-foreground/25 text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
   /** Bare label, e.g. the "WATCH VIDEO" play link. */
   ghost: "text-muted hover:text-burgundy",
   inverse: "border border-white/70 text-white hover:bg-white hover:text-foreground",
@@ -17,8 +17,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-12 px-6",
-  md: "h-14 px-7",
+  sm: "h-11 px-5",
+  md: "h-12 px-6",
 };
 
 type ButtonProps = {
@@ -46,8 +46,8 @@ export function Button({
       className={cn(
         "type-button group inline-flex items-center gap-3 transition-colors duration-300 ease-editorial",
         isBoxed && sizes[size],
-        isBoxed && "justify-center",
-        variant === "ghost" && "gap-4 text-[0.6875rem]",
+        isBoxed && "justify-center rounded-ui motion-safe:active:scale-[0.98]",
+        variant === "ghost" && "gap-4",
         variants[variant],
         className,
       )}

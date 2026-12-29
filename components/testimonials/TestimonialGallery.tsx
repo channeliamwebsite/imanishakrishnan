@@ -296,7 +296,7 @@ export function TestimonialGallery({ images, pageSize = 12 }: { images: MediaAss
               <button
                 type="button"
                 onClick={() => setShown((n) => n + pageSize)}
-                className="type-button group inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                className="type-button group inline-flex h-12 items-center gap-3 rounded-ui border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
                 Load more testimonials
                 <ArrowRight className="size-3.5 transition-transform duration-300 ease-editorial motion-safe:group-hover:translate-x-1" aria-hidden />
