@@ -14,6 +14,7 @@ import { cta } from "@/lib/analytics";
 import { ABOUT, WORK_WITH_NISHA, biographyWithAdvisoryLaunched } from "@/lib/content/page-copy";
 import { CopySections } from "@/components/page/CopySections";
 import { Button } from "@/components/ui/Button";
+import { ScrollTimeline } from "@/components/ui/ScrollTimeline";
 
 const ECOSYSTEM_PATH = "/ecosystem-enabler";
 /** Default introduction of the Ecosystem Enabler section (editable in Admin → Ecosystem section). */
@@ -227,22 +228,28 @@ export function ProfileView({
             <Reveal>
               <SectionHeading label={page.milestonesLabel} title={page.milestonesHeading} intro={page.milestonesIntro} />
             </Reveal>
-            <ol className="relative ml-[3px] border-l border-burgundy/30">
+            <ScrollTimeline className="ml-[5px]">
               {timeline.map((entry) => {
                 const vision = entry.kind === "vision";
                 const image = uploaded(entry.image) ? entry.image : undefined;
                 return (
-                  <li key={entry.id} className="relative pb-9 pl-7 last:pb-0 md:pl-10">
+                  <li key={entry.id} className="relative pb-6 pl-7 last:pb-0 md:pb-8 md:pl-12">
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute -left-[4px] top-[0.55rem] size-[7px] rounded-full",
+                        "absolute -left-[5px] top-[1.9rem] size-[11px] rounded-full ring-4 ring-background md:top-[2.15rem]",
                         vision ? "border border-rose bg-background" : "bg-burgundy",
                       )}
                     />
-                    <Reveal y={10} className="grid gap-x-8 gap-y-3 md:grid-cols-[6.5rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1fr)_20rem]">
+                    <Reveal
+                      y={14}
+                      className={cn(
+                        "grid gap-x-10 gap-y-4 rounded-card border p-5 transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(28,26,26,0.07)] md:grid-cols-[7.5rem_minmax(0,1fr)] md:p-7 lg:grid-cols-[8.5rem_minmax(0,1fr)_18rem]",
+                        vision ? "border-dashed border-rose/50 bg-transparent" : "hairline bg-white",
+                      )}
+                    >
                       <div>
-                        <p className={cn("type-figure text-[1.375rem] leading-none md:text-[1.625rem]", vision ? "text-rose" : "text-burgundy")}>
+                        <p className={cn("type-figure text-[1.75rem] leading-none md:text-[2.25rem]", vision ? "text-rose" : "text-burgundy")}>
                           {entry.year}
                         </p>
                         {vision && <p className="type-label mt-2 text-rose">Vision</p>}
@@ -258,8 +265,8 @@ export function ProfileView({
                           <Photo
                             media={image}
                             alt={image.alt ?? entry.title}
-                            sizes="(min-width: 1024px) 20rem, (min-width: 768px) 24rem, 90vw"
-                            className="h-auto max-h-[15rem] w-auto"
+                            sizes="(min-width: 1024px) 18rem, (min-width: 768px) 24rem, 90vw"
+                            className="h-auto max-h-[14rem] w-auto rounded-ui"
                           />
                           {image.caption && <figcaption className="type-meta mt-2 text-muted">{image.caption}</figcaption>}
                         </figure>
@@ -268,7 +275,7 @@ export function ProfileView({
                   </li>
                 );
               })}
-            </ol>
+            </ScrollTimeline>
           </div>
         </section>
       )}
@@ -283,7 +290,7 @@ export function ProfileView({
               <Link
                 href={ECOSYSTEM_PATH}
                 {...cta("ecosystem_explore", "about")}
-                className="type-button group mt-7 inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                className="type-button group mt-7 inline-flex h-12 items-center gap-3 rounded-ui border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
               >
                 {eco?.ctaLabel || "Explore Ecosystem Engagements"}
                 <ArrowRight className="size-3.5 transition-transform duration-300 ease-editorial motion-safe:group-hover:translate-x-1" aria-hidden />

@@ -93,7 +93,7 @@ export function Hero({ content }: { content: HeroContent }) {
             {identity && (
               <>
                 <span className="sr-only">: </span>
-                <span className="animate-rise mt-5 block font-sans text-[clamp(0.8125rem,1vw,0.9375rem)] font-semibold uppercase leading-normal tracking-[0.08em] text-foreground/85 [animation-delay:260ms]">
+                <span className="animate-rise mt-5 block font-sans text-[clamp(0.75rem,0.7rem+0.2vw,0.8125rem)] font-semibold uppercase leading-normal tracking-[0.1em] text-foreground/70 [animation-delay:260ms]">
                   {identity}
                 </span>
               </>
@@ -103,7 +103,7 @@ export function Hero({ content }: { content: HeroContent }) {
           {!identity && (
             // Same clipped-separator technique as the eyebrow: no line starts or ends with "·".
             <div className="animate-rise mt-5 overflow-hidden [animation-delay:260ms]">
-              <p className="-ml-6 flex flex-wrap items-center gap-y-2 font-sans text-[clamp(0.875rem,1.05vw,1rem)] font-semibold uppercase tracking-[0.08em] text-foreground/85">
+              <p className="-ml-6 flex flex-wrap items-center gap-y-2 font-sans text-[clamp(0.75rem,0.7rem+0.2vw,0.8125rem)] font-semibold uppercase tracking-[0.1em] text-foreground/70">
                 {roleLine.map((role, i) => (
                   <span
                     key={i}
@@ -120,7 +120,7 @@ export function Hero({ content }: { content: HeroContent }) {
 
           {/* 3 · Brand tagline — serif italic, between the identity and the introduction. */}
           {tagline && (
-            <p className="animate-rise mt-6 max-w-[30rem] font-display text-[clamp(1.375rem,1.9vw,1.75rem)] font-medium italic leading-snug text-burgundy [animation-delay:340ms]">
+            <p className="animate-rise mt-6 max-w-[30rem] font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] italic leading-snug text-burgundy [animation-delay:340ms]">
               {tagline}
             </p>
           )}

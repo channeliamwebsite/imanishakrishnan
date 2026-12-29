@@ -30,7 +30,7 @@ export function ArticleIndex({ articles }: { articles: Insight[] }) {
       <div className="flex flex-col gap-14">
         {shown.map((c) => (
           <div key={c}>
-            <h3 className="type-caps flex items-center gap-4 text-rose">
+            <h3 className="type-h4 flex items-center gap-4 text-foreground">
               {c}
               <span aria-hidden className="block h-px flex-1 bg-rose/25" />
             </h3>

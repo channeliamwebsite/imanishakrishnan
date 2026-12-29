@@ -53,28 +53,28 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b bg-background/95 backdrop-blur-md transition-[border-color] duration-300",
-          scrolled ? "hairline" : "border-transparent",
+          "sticky top-0 z-50 border-b backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-300",
+          scrolled ? "hairline bg-background/90 shadow-[0_1px_16px_rgba(28,26,26,0.05)]" : "border-transparent bg-background",
         )}
       >
         <nav className="container-site flex h-nav items-center justify-between gap-6" aria-label="Primary">
           <Link
             href="/"
             {...nav("header")}
-            className="shrink-0 font-display text-[1.375rem] font-medium uppercase leading-none tracking-[0.04em] text-foreground sm:text-[1.5rem] xl:text-[1.625rem]"
+            className="shrink-0 font-display text-[1.1875rem] font-bold leading-none tracking-[-0.025em] text-foreground sm:text-[1.3125rem]"
           >
             {siteName}
           </Link>
 
           {/* ≥1280: the full menu and the CONNECT button together. Below that the menu button is used —
               the inline links and the button do not both fit, and Connect must never be unreachable. */}
-          <ul className="hidden items-center xl:ml-8 xl:mr-auto xl:flex xl:gap-7 2xl:gap-10">
+          <ul className="hidden items-center xl:ml-10 xl:mr-auto xl:flex xl:gap-6 2xl:gap-8">
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   {...nav("header")}
-                  className="type-nav relative py-2 text-foreground/85 transition-colors hover:text-burgundy after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-burgundy after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
+                  className="type-nav relative py-2 text-foreground/75 transition-colors hover:text-burgundy after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-burgundy after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
                 >
                   {link.label}
                 </Link>
@@ -85,7 +85,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
           <Link
             href={cta.href}
             {...ctaAttrs("connect", "header")}
-            className="type-button group hidden h-12 shrink-0 items-center gap-3 bg-burgundy px-6 text-white transition-colors duration-300 hover:bg-foreground xl:inline-flex"
+            className="type-button group hidden h-11 shrink-0 items-center gap-2.5 rounded-ui bg-burgundy px-5 text-white transition-colors duration-300 hover:bg-foreground xl:inline-flex"
           >
             {cta.label}
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -142,7 +142,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
                     href={link.href}
                     {...nav("mobile_menu")}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between py-4 font-ui text-[0.9375rem] font-medium uppercase leading-tight tracking-[0.1em] text-foreground"
+                    className="flex items-center justify-between py-4 font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.015em] text-foreground"
                   >
                     {link.label}
                     <ArrowRight className="size-4 text-burgundy" aria-hidden />
@@ -155,7 +155,7 @@ export function Navbar({ siteName, links, cta }: NavbarProps) {
                 href={cta.href}
                 {...ctaAttrs("connect", "mobile_menu")}
                 onClick={() => setOpen(false)}
-                className="type-button flex h-14 items-center justify-center gap-3 bg-burgundy text-white"
+                className="type-button flex h-12 items-center justify-center gap-3 rounded-ui bg-burgundy text-white"
               >
                 {cta.label}
                 <ArrowRight className="size-3.5" aria-hidden />

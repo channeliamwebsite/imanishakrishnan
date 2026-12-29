@@ -172,7 +172,7 @@ export function ConnectForm() {
                     onClick={() => choose(c.value)}
                     aria-pressed={selected}
                     className={cn(
-                      "group flex h-full w-full flex-col border p-6 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy",
+                      "group flex h-full w-full flex-col rounded-card border p-6 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy",
                       selected ? "border-burgundy bg-burgundy/[0.06]" : "border-foreground/15 bg-white/30 hover:border-burgundy/60",
                     )}
                   >
@@ -396,7 +396,7 @@ export function ConnectForm() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="type-button group inline-flex h-12 items-center gap-3 bg-burgundy px-8 text-white transition-colors duration-300 hover:bg-foreground disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                    className="type-button group inline-flex h-12 items-center gap-3 rounded-ui bg-burgundy px-7 text-white transition-colors duration-300 hover:bg-foreground disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                   >
                     {pending ? "Sending…" : "Send Enquiry"}
                     <ArrowRight className="size-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />
@@ -413,7 +413,7 @@ export function ConnectForm() {
 
 const inputClass = (error?: string) =>
   cn(
-    "type-body h-12 w-full border bg-white/50 px-4 text-foreground transition-colors placeholder:text-muted/70 focus:border-burgundy focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/25",
+    "type-body h-12 w-full rounded-ui border bg-white px-4 text-foreground transition-colors placeholder:text-muted/70 focus:border-burgundy focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/25",
     error ? "border-burgundy" : "border-foreground/20",
   );
 

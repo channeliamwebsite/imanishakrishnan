@@ -132,7 +132,7 @@ export function EcosystemSections({ events, videos }: { events: EcosystemEvent[]
                 <button
                   type="button"
                   onClick={() => setShown((n) => n + EVENTS_PAGE)}
-                  className="type-button group inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                  className="type-button group inline-flex h-12 items-center gap-3 rounded-ui border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   Show more events
                   <ArrowRight className="size-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" aria-hidden />

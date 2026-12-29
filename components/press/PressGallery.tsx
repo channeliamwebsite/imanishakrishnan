@@ -94,7 +94,7 @@ function ArticleModal({ article, onClose }: { article: PressArticle; onClose: ()
               href={article.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="type-button mt-6 inline-flex h-12 items-center gap-3 border border-white/70 px-6 text-white transition-colors hover:bg-white hover:text-foreground"
+              className="type-button mt-6 inline-flex h-12 items-center gap-3 rounded-ui border border-white/70 px-6 text-white transition-colors hover:bg-white hover:text-foreground"
             >
               Read the Original Article <ExternalLink className="size-3.5" aria-hidden />
             </a>
@@ -234,7 +234,7 @@ export function PressGallery({ articles }: { articles: PressArticle[] }) {
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="type-button group inline-flex h-12 items-center gap-3 border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              className="type-button group inline-flex h-12 items-center gap-3 rounded-ui border border-burgundy bg-background px-7 text-burgundy transition-colors duration-300 hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
             >
               Explore All Press Coverage
               <ArrowRight className="size-3.5 transition-transform duration-300 ease-editorial motion-safe:group-hover:translate-x-1" aria-hidden />

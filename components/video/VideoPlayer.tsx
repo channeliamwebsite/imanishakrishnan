@@ -138,7 +138,7 @@ export function toPlayable(title: string, url: string, poster?: string): Playabl
 /** The thumbnail of a video: the uploaded one, else YouTube's. Never an iframe. */
 export function VideoThumb({ video, sizes, priority, className }: { video: VideoItem; sizes: string; priority?: boolean; className?: string }) {
   return (
-    <div className={cn("relative aspect-video w-full overflow-hidden bg-foreground/10", className)}>
+    <div className={cn("relative aspect-video w-full overflow-hidden rounded-card bg-foreground/10", className)}>
       {video.thumbnail ? (
         <NextImage
           src={video.thumbnail.url}
@@ -216,7 +216,7 @@ export function FilterBar<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "type-caps h-10 shrink-0 whitespace-nowrap border px-4 text-[0.75rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy",
+            "type-caps h-9 shrink-0 whitespace-nowrap rounded-full border px-4 text-[0.6875rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy",
             value === o.value ? "border-burgundy bg-burgundy text-white" : "border-foreground/20 text-foreground/80 hover:border-burgundy hover:text-burgundy",
           )}
         >

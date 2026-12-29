@@ -19,18 +19,19 @@
   --dark-section: #4a5562;        /* quote panel (top) */
   --dark-section-deep: #252c31;   /* quote panel (bottom) */
   --border: #e6e1da;              /* hairlines */
+  --tint: #f1ede7;                /* alternate section background */
   --white: #ffffff;
 
   /* Layout */
   --container-max: 85rem;                        /* 1360px → 1280px content at 2.5rem gutter */
   --gutter: clamp(1.25rem, 3.5vw, 2.5rem);
   --bleed: calc(max(0px, (100vw - var(--container-max)) / 2) + var(--gutter)); /* container edge → viewport edge */
-  --nav-height: 4.75rem;
-  --section-y: clamp(2.5rem, 3.2vw, 2.75rem);    /* vertical section rhythm (reference: ~40-44px) */
-  --grid-gap: clamp(2rem, 3.6vw, 3.25rem);       /* between major columns */
-  --card-gap: 1.25rem;                           /* between cards */
-  --card-pad: clamp(1.125rem, 1.6vw, 1.5rem);    /* inside cards */
-  --heading-gap: clamp(1.5rem, 2.1vw, 1.875rem); /* section heading → content (reference: ~30px) */
+  --nav-height: 4.5rem;
+  --section-y: clamp(2.75rem, 4.2vw, 4rem);      /* vertical section rhythm: 44px mobile → 64px desktop (doubled across a section rule) */
+  --grid-gap: clamp(2rem, 4.4vw, 4.5rem);        /* between major columns */
+  --card-gap: clamp(1rem, 1.6vw, 1.5rem);        /* between cards */
+  --card-pad: clamp(1.25rem, 1.8vw, 1.75rem);    /* inside cards */
+  --heading-gap: clamp(2rem, 3vw, 3rem);         /* section heading → content */
   --paragraph-gap: 1.125rem;
 }
 
@@ -50,18 +51,19 @@
   --color-dark-section: var(--dark-section);
   --color-dark-section-deep: var(--dark-section-deep);
   --color-border: var(--border);
+  --color-tint: var(--tint);
   --color-white: var(--white);
 
-  /* display (Cormorant Garamond): brand, headings, titles, body copy, philosophy.
-     sans    (Crimson Pro):        labels, buttons, metadata, UI.
-     ui      (Montserrat):         navigation labels.
-     figure  (Oswald):             statistics, years, numbered markers.
-     serif is an alias of display so older font-serif classes stay on Cormorant. */
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-serif: var(--font-display);
-  --font-sans: var(--font-crimson), "Crimson Pro", Georgia, serif;
-  --font-ui: var(--font-montserrat), "Montserrat", Arial, sans-serif;
-  --font-figure: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
+  /* display (Manrope):  brand, headings, titles.          sans (Inter): body copy, labels, buttons, UI.
+     ui (Inter):          navigation.                       figure (Manrope): statistics, years.
+     serif (Playfair Display italic): the editorial accent — quotes and the hero tagline only. */
+  --font-display: var(--font-manrope), "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: var(--font-sans);
+  --font-figure: var(--font-display);
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --radius-ui: 0.375rem;   /* rounded-ui: buttons, inputs, chips */
+  --radius-card: 0.75rem;  /* rounded-card: cards and framed images */
 
   --spacing-gutter: var(--gutter);
   --spacing-section: var(--section-y);
@@ -76,121 +78,118 @@
 }
 
 /* ==================================================================
-   TYPOGRAPHY TOKENS
-   Cormorant Garamond (--font-display): display, h1–h4, quote, lead, body, small.
-     Cormorant has a small x-height, so reading sizes sit a step larger and
-     body text uses weight 500 for comfortable contrast.
-   Crimson Pro (--font-sans): label, caps, meta, button, ui.
-   Montserrat (--font-ui): nav.   Oswald (--font-figure): figure.
-   Headings are sentence case; tracking is kept close to neutral.
+   TYPOGRAPHY TOKENS — one system for every page.
+   Manrope (--font-display): display, h1–h4, figures.   Inter (--font-sans): everything you read.
+   Playfair Display italic (--font-serif): type-quote only — the single editorial accent.
+   Headings are sentence case with tight, negative tracking; only small labels are uppercase.
+   Sizes are fluid (clamp): mobile → tablet → desktop.
    ================================================================== */
 
-/* Hero name */
+/* Hero name — the homepage H1, on the same scale as every page title */
 @utility type-display {
-  /* Same treatment as the section headings (type-h2): Cormorant 500, uppercase, slight tracking. */
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3.25rem, 6vw, 5.25rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.55rem + 3.4vw, 4.25rem); /* 38 → 48 → 68px */
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
-/* Page titles (/about) */
+/* Page titles: one per page */
 @utility type-h1 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.5rem, 4.6vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.55rem + 3.4vw, 4rem); /* 38 → 48 → 64px */
+  line-height: 1.08;
+  letter-spacing: -0.032em;
 }
 
 /* Section headings */
 @utility type-h2 {
-  /* Reference: uppercase editorial serif, regular-medium weight ("SELECTED WORK & IMPACT"). */
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  line-height: 1.04;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem); /* 28 → 32 → 40px */
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-/* Article titles */
+/* Subsection and article-card titles */
 @utility type-h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); /* 20 → 24px */
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 /* Card and timeline titles */
 @utility type-h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.25rem, 1.6vw, 1.4375rem);
-  line-height: 1.22;
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); /* 17 → 20px */
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
-/* Philosophy quote */
-/* Philosophy quote — italic editorial serif, as in the reference */
+/* Philosophy quote and pull quotes — the editorial accent */
 @utility type-quote {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-  line-height: 1.22;
+  font-weight: 400;
+  font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 /* Hero / page lead */
 @utility type-lead {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem); /* 17 → 20px */
+  line-height: 1.65;
 }
 
 /* Body */
 @utility type-body {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.9688rem, 0.9rem + 0.3vw, 1.125rem); /* 15.5 → 18px */
+  line-height: 1.7;
 }
 
 /* Descriptions in stats, cards, timeline */
 @utility type-small {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem); /* 15 → 16px */
+  line-height: 1.6;
 }
 
 /* Paragraph on the dark quote panel */
 @utility type-body-sans {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.125rem, 1.3vw, 1.1875rem);
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.9688rem, 0.9rem + 0.3vw, 1.125rem);
+  line-height: 1.7;
 }
 
-/* Eyebrows — "ABOUT", "INITIATIVES" */
+/* Eyebrows — "About", "Initiatives" (uppercase is a style, the copy stays as written) */
 @utility type-label {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
-/* Statistic labels, column titles — "YEARS IN MEDIA", "QUICK LINKS" */
+/* Statistic labels, column titles */
 @utility type-caps {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: clamp(0.875rem, 1vw, 0.9375rem);
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -198,46 +197,44 @@
 @utility type-meta {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
-/* Buttons and calls to action */
+/* Buttons and calls to action — sentence case */
 @utility type-button {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
 }
 
 /* Navigation links */
 @utility type-nav {
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
+  font-size: 0.9063rem;
   line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
 }
 
 /* Functional UI text — footer links, form controls */
 @utility type-ui {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
-/* Prominent numbers and years — strong, condensed, aligned */
+/* Prominent numbers and years */
 @utility type-figure {
   font-family: var(--font-figure);
-  font-weight: 500;
+  font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.03em;
 }
 
 /* ==================================================================
@@ -280,16 +277,22 @@
   & h2 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.625rem, 2.4vw, 2rem);
-    line-height: 1.15;
-    margin-top: 2.25rem;
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 1.875rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-top: 2.75rem;
   }
   & h3 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(1.375rem, 1.8vw, 1.625rem);
-    line-height: 1.2;
-    margin-top: 1.75rem;
+    font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-top: 2rem;
+  }
+  & h2 + *,
+  & h3 + * {
+    margin-top: 0.75rem;
   }
   & a {
     color: var(--burgundy);
@@ -310,10 +313,10 @@
   & blockquote {
     border-left: 2px solid var(--burgundy);
     padding-left: 1.25rem;
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: 1.25em;
-    line-height: 1.35;
+    line-height: 1.45;
   }
   & hr {
     border-color: var(--border);
@@ -324,6 +327,11 @@
     height: auto;
     margin-block: 1.75rem;
   }
+}
+
+/* Alternate section background, for rhythm between neighbouring sections. */
+@utility section-tint {
+  background: var(--tint);
 }
 
 @utility hairline {
@@ -455,7 +463,7 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

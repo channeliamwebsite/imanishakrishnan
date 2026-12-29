@@ -12,7 +12,7 @@ export function EditorialSection({ videos }: { videos: VideoItem[] }) {
   const { playing, play, close } = usePlayer();
   if (videos.length === 0) return null;
   return (
-    <section id="editorial-insights" className="section-y">
+    <section id="editorial-insights" className="section-y section-tint">
       <div className="container-site">
         <SectionHeading
           label="Editorials · Commentary"

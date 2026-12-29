@@ -109,7 +109,7 @@ export function VideoGallery({
             <button
               type="button"
               onClick={() => play(lead)}
-              className="type-button group mt-7 inline-flex h-12 items-center gap-3 bg-burgundy px-7 text-white transition-colors duration-300 hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              className="type-button group mt-7 inline-flex h-12 items-center gap-3 rounded-ui bg-burgundy px-7 text-white transition-colors duration-300 hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
             >
               <Play className="size-3.5 fill-current" aria-hidden /> Watch Now
             </button>

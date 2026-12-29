@@ -8,7 +8,7 @@ type CardProps = ComponentPropsWithoutRef<"article"> & {
 const variants = {
   plain: "",
   bordered: "border hairline",
-  surface: "bg-surface border hairline shadow-[0_1px_3px_rgba(28,26,26,0.04)]",
+  surface: "bg-white border hairline shadow-[0_1px_2px_rgba(28,26,26,0.04)]",
 };
 
 /** Base card: consistent structure, border and hover behaviour for work & insight cards. */
@@ -16,7 +16,7 @@ export function Card({ variant = "surface", className, ...props }: CardProps) {
   return (
     <article
       className={cn(
-        "group flex h-full flex-col transition-[border-color,box-shadow] duration-300 ease-editorial hover:shadow-[0_8px_24px_rgba(28,26,26,0.06)]",
+        "group flex h-full flex-col overflow-hidden rounded-card transition-[border-color,box-shadow,transform] duration-300 ease-editorial hover:shadow-[0_14px_36px_rgba(28,26,26,0.08)] motion-safe:hover:-translate-y-0.5",
         variants[variant],
         className,
       )}
