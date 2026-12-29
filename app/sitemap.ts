@@ -10,6 +10,7 @@ const PAGES = [
   "/media",
   "/videos",
   "/editorial-insights",
+  "/blog",
   "/ecosystem-enabler",
   "/connect",
   "/testimonials",

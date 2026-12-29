@@ -54,8 +54,8 @@ export function ArticleView({ article, html, related = [] }: { article: Insight;
             <SectionHeading
               title="Related Articles"
               aside={
-                <Button href="/editorial-insights" variant="text">
-                  All Editorial Insights
+                <Button href="/blog" variant="text">
+                  All Articles
                 </Button>
               }
             />

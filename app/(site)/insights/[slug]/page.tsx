@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
       <JsonLd data={articleLd(siteUrl, article)} />
       <Breadcrumbs
         items={[
-          { name: "Editorial Insights", path: "/editorial-insights" },
+          { name: "Blog", path: "/blog" },
           { name: article.title, path: `/insights/${article.slug}` },
         ]}
       />

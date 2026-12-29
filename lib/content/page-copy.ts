@@ -69,7 +69,11 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
       "Watch talks, interviews and panel discussions with Nisha Krishnan on startups, business and women entrepreneurship.",
   },
   "/editorial-insights": {
-    title: "Business and Startup Insights | Nisha Krishnan",
+    title: "Editorial Insights | Videos by Nisha Krishnan",
+    description: "Watch Editorial Insights, Nisha Krishnan’s YouTube editorials on business, policy, energy and India’s economy.",
+  },
+  "/blog": {
+    title: "Business and Startup Blog | Nisha Krishnan",
     description: "Articles by Nisha Krishnan on business, startups, storytelling, media and Kerala’s economy.",
   },
   "/connect": {
@@ -589,7 +593,7 @@ export const ECOSYSTEM = {
   ] satisfies CopySection[],
 };
 
-/** /editorial-insights: the pages the articles support. */
+/** /editorial-insights and /blog: the pages they support. */
 export const EXPLORE_TOPICS: CopySection = {
   heading: "Explore Nisha’s Work",
   items: [

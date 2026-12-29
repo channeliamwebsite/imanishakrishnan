@@ -10,7 +10,7 @@ import { cta } from "@/lib/analytics";
 const TRACK_ID = "insights-track";
 
 /** The central article list. Used unless the CMS sets its own link (Admin → Insights section). */
-const ALL_ARTICLES = { label: "View All Articles", href: "/editorial-insights" };
+const ALL_ARTICLES = { label: "View All Articles", href: "/blog" };
 
 export function InsightsSection({
   items,
@@ -20,7 +20,8 @@ export function InsightsSection({
   copy: SectionCopy["insights"];
 }) {
   const hasArticles = items.length > 0;
-  const allArticles = copy.cta ?? ALL_ARTICLES;
+  // The articles moved to /blog: an older CMS link to /editorial-insights opens the blog instead.
+  const allArticles = copy.cta && copy.cta.href !== "/editorial-insights" ? copy.cta : ALL_ARTICLES;
   return (
     <section id={SECTION_IDS.insights} className="section-y">
       <div className="container-site">

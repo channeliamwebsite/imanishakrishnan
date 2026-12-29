@@ -48,6 +48,8 @@ import * as fallback from "./placeholder";
 import { profile as fallbackProfile } from "./profile";
 import { ARTICLES, withArticleExtras } from "./articles";
 import { withAdvisoryLaunched } from "./page-copy";
+/** Copy of the published Editorial Insights videos, shown until the CMS can be read (e.g. locally). */
+import editorialFallback from "./editorial-videos.json";
 
 /**
  * Content repository. Pages only ever call these functions — they never touch Firestore
@@ -332,7 +334,9 @@ export async function getEcosystemVideos(): Promise<VideoItem[]> {
 export async function getEditorialVideos(): Promise<VideoItem[]> {
   "use cache";
   cacheTag(COLLECTIONS.editorialVideos);
-  return settle(await loadList(COLLECTIONS.editorialVideos, item(editorialVideoSchema)), []);
+  const videos = settle(await loadList(COLLECTIONS.editorialVideos, item(editorialVideoSchema)), editorialFallback as VideoItem[]);
+  // A video entered twice is shown once, with its first entry.
+  return videos.filter((v, i) => videos.findIndex((w) => w.videoId === v.videoId) === i);
 }
 
 /* ------------------------------------------------------------------ */

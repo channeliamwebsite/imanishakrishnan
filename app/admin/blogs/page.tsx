@@ -26,7 +26,7 @@ export default function BlogsAdminPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Articles"
-        description="Blog articles, listed on /editorial-insights. Only published articles are visible on the website; the three newest appear on the homepage."
+        description="Blog articles, listed on /blog. Only published articles are visible on the website; the three newest appear on the homepage."
         actions={
           <Link
             href="/admin/blogs/create"

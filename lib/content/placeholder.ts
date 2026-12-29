@@ -66,7 +66,8 @@ export const siteSettings: SiteSettings = {
     // No homepage speaking section: public speaking is documented on the profile page.
     // Awards live on the profile page (the homepage awards strip was removed).
     { label: "Awards", href: `${PROFILE_PATH}#awards` },
-    { label: "Insights", href: sectionHref(SECTION_IDS.insights) },
+    { label: "Editorial Insights", href: "/editorial-insights" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: CONNECT_PATH },
   ],
   connectCta: { label: "Connect", href: CONNECT_PATH },

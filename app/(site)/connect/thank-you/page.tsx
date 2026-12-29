@@ -29,7 +29,7 @@ export default function ThankYouPage() {
           intro="Your enquiry has been sent. We’ll reply to the email address you gave as soon as possible."
         />
         <div className="mt-10 flex flex-wrap items-center gap-6">
-          <Button href="/editorial-insights">Read Editorial Insights</Button>
+          <Button href="/editorial-insights">Watch Editorial Insights</Button>
           <Button href="/" variant="text">
             Back to Home
           </Button>

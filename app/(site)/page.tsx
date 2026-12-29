@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getHomeContent, getSiteSettings, getSocialLinks } from "@/lib/content";
+import { getEditorialVideos, getHomeContent, getSiteSettings, getSocialLinks } from "@/lib/content";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { pageMetadata, siteGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,6 +11,7 @@ import { WorkSection } from "@/components/home/WorkSection";
 import { MediaSection } from "@/components/home/MediaSection";
 import { PhilosophySection } from "@/components/home/PhilosophySection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { EditorialSection } from "@/components/home/EditorialSection";
 import { InsightsSection } from "@/components/home/InsightsSection";
 import { CopySections } from "@/components/page/CopySections";
 import { HOME, LINKS, WORK_WITH_NISHA_HOME, homeTimeline } from "@/lib/content/page-copy";
@@ -22,8 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [content, { sections, seo }, socialLinks] = await Promise.all([
+  const [content, editorials, { sections, seo }, socialLinks] = await Promise.all([
     getHomeContent(),
+    getEditorialVideos(),
     getSiteSettings(),
     getSocialLinks(),
   ]);
@@ -53,7 +55,9 @@ export default async function HomePage() {
       <MediaSection items={content.mediaFeatures} copy={sections.media} />
       <PhilosophySection content={content.philosophy} />
       <TestimonialsSection copy={sections.testimonials ?? fallbackSettings.sections.testimonials!} />
-      <InsightsSection items={content.insights} copy={sections.insights} />
+      <EditorialSection videos={editorials} />
+      {/* The articles section is the blog; the videos above are Editorial Insights. */}
+      <InsightsSection items={content.insights} copy={{ ...sections.insights, label: "From the Blog", heading: "Latest Articles" }} />
     </>
   );
 }
